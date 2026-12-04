@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>注音魔法樂園 ✨ 啵啵怪獸的繪本冒險</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入圓潤親切的繁體中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* 全局防誤觸、防文字選取與 iPad 觸控優化 */
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    /* 繪本風天空到奶油白漸層背景 */
+    body {
+      background: linear-gradient(180deg, #CFEFFF 0%, #EAF8FF 45%, #FFFDF2 82%, #FFF7E0 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 注音專用超大字體 */
+    .zhuyin-font {
+      font-family: 'Bopomofo', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* 漂浮白雲動畫 */
+    @keyframes cloudDrift {
+      0% { transform: translateX(-10vw); }
+      100% { transform: translateX(110vw); }
+    }
+    .cloud-slow { animation: cloudDrift 55s linear infinite; }
+    .cloud-med  { animation: cloudDrift 38s linear infinite; }
+
+    /* 閃爍小星星 */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.85) rotate(0deg); }
+      50% { opacity: 0.95; transform: scale(1.15) rotate(12deg); }
+    }
+    .star-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+
+    /* 3D 軟萌糖果按鈕 */
+    .candy-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, opacity 0.25s ease, filter 0.25s ease;
+      cursor: pointer;
+    }
+    .candy-btn:active:not(:disabled):not(.global-locked):not(.wrong-dimmed) {
+      transform: translateY(6px) scale(0.97);
+    }
+
+    /* 長按集氣模式的水波填滿層 */
+    .dwell-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, rgba(254, 240, 138, 0.5) 0%, rgba(250, 204, 21, 0.78) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .candy-btn.is-dwelling {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 8px rgba(250, 204, 21, 0.65);
+    }
+
+    /* 全域防連點冷卻鎖狀態（柔和提示，不突兀） */
+    .global-locked {
+      pointer-events: none !important;
+    }
+
+    /* 答錯時：溫柔搖晃並暫時變暗 */
+    @keyframes gentleWobble {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      25% { transform: translateX(-8px) rotate(-3deg); }
+      50% { transform: translateX(8px) rotate(3deg); }
+      75% { transform: translateX(-5px) rotate(-2deg); }
+    }
+    .wrong-wobble {
+      animation: gentleWobble 0.45s ease-in-out;
+    }
+    .wrong-dimmed {
+      opacity: 0.38 !important;
+      filter: grayscale(65%);
+      pointer-events: none !important;
+      transform: scale(0.94);
+    }
+
+    /* 無錯誤學習：正確答案溫暖金光引導 */
+    @keyframes goldenHalo {
+      0%, 100% {
+        box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.55), 0 14px 28px rgba(245, 158, 11, 0.35);
+        border-color: #F59E0B;
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 18px rgba(253, 224, 71, 0.9), 0 18px 36px rgba(245, 158, 11, 0.55);
+        border-color: #FBBF24;
+        transform: scale(1.04);
+      }
+    }
+    .hint-glow {
+      animation: goldenHalo 1.3s ease-in-out infinite !important;
+    }
+
+    /* 啵啵小怪獸動畫 */
+    @keyframes monsterBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      50% { transform: translateY(-9px) scale(0.98, 1.03); }
+    }
+    .monster-idle { animation: monsterBounce 2.6s ease-in-out infinite; }
+
+    @keyframes monsterJumpJoy {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-22px) scale(1.12) rotate(-5deg); }
+      50% { transform: translateY(-6px) scale(1.06) rotate(5deg); }
+      75% { transform: translateY(-18px) scale(1.1) rotate(-3deg); }
+    }
+    .monster-happy { animation: monsterJumpJoy 0.85s ease-in-out 2; }
+
+    @keyframes monsterTilt {
+      0%, 100% { transform: rotate(0deg); }
+      30%, 70% { transform: rotate(-10deg) translateX(-4px); }
+    }
+    .monster-confused { animation: monsterTilt 0.9s ease-in-out; }
+
+    @keyframes monsterChomp {
+      0%, 100% { transform: scale(1, 1); }
+      30% { transform: scale(1.12, 0.9); }
+      60% { transform: scale(0.95, 1.08); }
+    }
+    .monster-chomp { animation: monsterChomp 0.32s ease-in-out 3; }
+
+    /* 怪獸眨眼 */
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    .monster-eye {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: eyeBlink 4.2s infinite;
+    }
+
+    /* 魔法變身蛋搖晃 */
+    @keyframes eggWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.02); }
+      40% { transform: rotate(7deg) scale(1.02); }
+      60% { transform: rotate(-4deg) scale(1.01); }
+      80% { transform: rotate(4deg) scale(1.01); }
+    }
+    .egg-wobble { animation: eggWobble 2.4s ease-in-out infinite; }
+
+    /* 長按魔法蛋時興奮搖晃 */
+    @keyframes eggShakeFast {
+      0%, 100% { transform: rotate(0deg) scale(1.04); }
+      25% { transform: rotate(-9deg) scale(1.06); }
+      75% { transform: rotate(9deg) scale(1.06); }
+    }
+    .egg-shaking { animation: eggShakeFast 0.16s ease-in-out infinite !important; }
+
+    /* 上半部蛋殼裂開旋轉彈飛 */
+    @keyframes eggTopFly {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate(45px, -110px) rotate(42deg) scale(0.85); opacity: 0; }
+    }
+    .egg-top-fly {
+      animation: eggTopFly 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 下半部蛋殼向下掉落並完全淡出，絕不擋住卡片與下方文字 */
+    @keyframes eggBottomDrop {
+      0% { transform: translateY(0) scale(1); opacity: 1; visibility: visible; }
+      100% { transform: translateY(90px) scale(0.85); opacity: 0; visibility: hidden; }
+    }
+    .egg-bottom-drop {
+      animation: eggBottomDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes popInCard {
+      0% { transform: scale(0.3) rotate(-12deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .card-pop-in { animation: popInCard 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* 夢幻泡泡漂浮 */
+    @keyframes bubbleBobA {
+      0%, 100% { transform: translateY(0px) translateX(0px); }
+      50% { transform: translateY(-16px) translateX(6px); }
+    }
+    @keyframes bubbleBobB {
+      0%, 100% { transform: translateY(-12px) translateX(4px); }
+      50% { transform: translateY(8px) translateX(-6px); }
+    }
+    @keyframes bubbleBobC {
+      0%, 100% { transform: translateY(4px) translateX(-5px); }
+      50% { transform: translateY(-14px) translateX(5px); }
+    }
+    .bubble-a { animation: bubbleBobA 3.8s ease-in-out infinite; }
+    .bubble-b { animation: bubbleBobB 4.3s ease-in-out infinite; }
+    .bubble-c { animation: bubbleBobC 4.0s ease-in-out infinite; }
+
+    /* 彩虹肥皂泡泡光澤 */
+    .soap-bubble {
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.95) 0%, rgba(224,242,254,0.85) 35%, rgba(243,232,255,0.8) 70%, rgba(254,240,138,0.75) 100%);
+      box-shadow:
+        inset -10px -12px 22px rgba(168, 85, 247, 0.22),
+        inset 10px 10px 22px rgba(255, 255, 255, 0.95),
+        0 14px 28px rgba(56, 189, 248, 0.28);
+    }
+
+    /* 飛向小怪獸嘴巴的星星光球 */
+    .flying-orb {
+      position: fixed;
+      z-index: 55;
+      pointer-events: none;
+      transition: left 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), top 0.55s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.55s ease-in, opacity 0.55s ease-in;
+    }
+
+    /* 粒子特效畫布 */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- 裝飾層：繪本天空飄浮白雲與閃爍星星 -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- 白雲 1 -->
+    <div class="cloud-slow absolute top-14 left-0 opacity-85">
+      <svg width="150" height="65" viewBox="0 0 150 65" fill="white">
+        <circle cx="40" cy="40" r="22"/><circle cx="72" cy="28" r="28"/><circle cx="108" cy="40" r="22"/><rect x="40" y="38" width="68" height="24" rx="12"/>
+      </svg>
+    </div>
+    <!-- 白雲 2 -->
+    <div class="cloud-med absolute top-28 left-0 opacity-70" style="animation-delay: -18s;">
+      <svg width="115" height="50" viewBox="0 0 150 65" fill="white">
+        <circle cx="40" cy="40" r="22"/><circle cx="72" cy="28" r="28"/><circle cx="108" cy="40" r="22"/><rect x="40" y="38" width="68" height="24" rx="12"/>
+      </svg>
+    </div>
+    <!-- 閃爍小星星 -->
+    <div class="star-twinkle absolute top-24 left-[12%] text-amber-300 text-2xl">✦</div>
+    <div class="star-twinkle absolute top-32 right-[15%] text-pink-300 text-xl" style="animation-delay: 1.1s;">✦</div>
+    <div class="star-twinkle absolute top-48 left-[45%] text-sky-300 text-lg" style="animation-delay: 2.1s;">✦</div>
+
+    <!-- 底部柔軟綠色山丘 -->
+    <svg class="absolute bottom-0 left-0 w-full h-24 sm:h-32" viewBox="0 0 1440 200" preserveAspectRatio="none">
+      <path d="M0,120 C320,30 620,180 960,95 C1200,35 1350,80 1440,100 L1440,200 L0,200 Z" fill="#BBF7D0" opacity="0.85"/>
+      <path d="M0,150 C420,90 780,195 1180,120 C1320,95 1390,115 1440,130 L1440,200 L0,200 Z" fill="#86EFAC" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- 彩帶、星星、愛心粒子特效畫布 -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 頂部導覽列：模式切換 + 5顆星星獎勵條 + 老師保護設定按鈕 -->
+  <header class="relative z-20 w-full px-3 py-2.5 sm:px-6 sm:py-3 flex items-center justify-between gap-2 bg-white/75 backdrop-blur-md border-b-4 border-amber-200/80 shadow-sm">
+    <!-- 左側：三種遊戲模式糖果分頁 -->
+    <div class="flex items-center gap-1.5 sm:gap-2.5 flex-wrap">
+      <button id="tab-monster" onclick="switchMode('monster')"
+              class="mode-tab candy-btn px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-1.5 border-2 border-b-4">
+        <span class="text-lg sm:text-xl">👾</span><span>餵食小怪獸</span>
+      </button>
+      <button id="tab-magic" onclick="switchMode('magic')"
+              class="mode-tab candy-btn px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-1.5 border-2 border-b-4">
+        <span class="text-lg sm:text-xl">🥚</span><span>魔法變身蛋</span>
+      </button>
+      <button id="tab-bubble" onclick="switchMode('bubble')"
+              class="mode-tab candy-btn px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-1.5 border-2 border-b-4">
+        <span class="text-lg sm:text-xl">🫧</span><span>夢幻泡泡派對</span>
+      </button>
+    </div>
+
+    <!-- 右側：5 顆星集點條 + 老師設定齒輪（長按 1 秒開啟） -->
+    <div class="flex items-center gap-2 sm:gap-4">
+      <div class="hidden md:flex items-center gap-1.5 bg-amber-50/95 px-3.5 py-1.5 rounded-full border-2 border-amber-300 shadow-inner" title="集滿 5 顆星星開派對！">
+        <span class="text-xs font-black text-amber-800 mr-1">星星獎勵</span>
+        <div id="star-bar" class="flex items-center gap-1 text-xl">
+          <!-- JS 動態渲染 5 顆星 -->
+        </div>
+      </div>
+
+      <!-- 老師設定按鈕（含圓形長按進度環） -->
+      <button id="teacher-gear-btn"
+              class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-100/90 hover:bg-slate-200 border-2 border-slate-300 flex flex-col items-center justify-center text-slate-600 shadow-sm cursor-pointer"
+              title="老師設定（請按住 1 秒開啟）">
+        <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 56 56">
+          <circle id="gear-progress-ring" cx="28" cy="28" r="24" fill="none" stroke="#F59E0B" stroke-width="4.5"
+                  stroke-dasharray="150.8" stroke-dashoffset="150.8" stroke-linecap="round"/>
+        </svg>
+        <span class="text-lg sm:text-xl leading-none">⚙️</span>
+        <span class="text-[9px] font-black leading-none mt-0.5 text-slate-500">老師設定</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 手機/平板直式時顯示的精簡星星條 -->
+  <div class="md:hidden relative z-10 w-full flex justify-center pt-1.5">
+    <div class="flex items-center gap-1.5 bg-white/85 px-4 py-1 rounded-full border-2 border-amber-200 shadow-sm">
+      <span class="text-xs font-black text-amber-700">獎勵：</span>
+      <div id="star-bar-mobile" class="flex items-center gap-1 text-lg"></div>
+    </div>
+  </div>
+
+  <!-- 主要互動遊戲舞台 -->
+  <main id="game-stage" class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 py-2 sm:px-8 sm:py-4 flex flex-col items-center justify-center overflow-hidden">
+    <!-- 由 JS 動態渲染當前遊戲模式 -->
+  </main>
+
+  <!-- 底部溫馨狀態列 -->
+  <footer class="relative z-20 w-full px-4 py-1.5 text-center text-xs sm:text-sm font-bold text-emerald-900/80 flex items-center justify-between">
+    <span id="cooldown-badge" class="bg-white/80 px-3 py-1 rounded-full border border-emerald-200 shadow-sm">
+      🛡️ 防連點保護：輕點一下即可作答
+    </span>
+    <span id="mode-status-badge" class="bg-white/80 px-3 py-1 rounded-full border border-amber-200 text-amber-800 shadow-sm">
+      點選模式：直接輕點 (0秒)
+    </span>
+  </footer>
+
+  <!-- 老師專屬設定面板 Modal -->
+  <div id="teacher-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-[2rem] shadow-2xl border-4 border-amber-300 overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="bg-gradient-to-r from-amber-100 to-orange-100 px-6 py-4 flex items-center justify-between border-b-2 border-amber-200">
+        <div class="flex items-center gap-3">
+          <span class="text-3xl">👩‍🏫</span>
+          <div>
+            <h2 class="text-xl font-black text-amber-950">老師專屬設定面板</h2>
+            <p class="text-xs font-bold text-amber-800">依據孩子當天手部控制與專注狀態隨時調整</p>
+          </div>
+        </div>
+        <button onclick="closeTeacherModal()" class="w-10 h-10 rounded-2xl bg-white text-slate-600 font-black text-xl shadow hover:bg-rose-50 hover:text-rose-500">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+        <!-- 1. 點擊方式 -->
+        <div>
+          <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">1. 操作點擊方式：</label>
+          <div class="grid grid-cols-3 gap-2.5" id="setting-dwell-group">
+            <button data-dwell="0" class="setting-dwell-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">直接輕點 (0秒)</button>
+            <button data-dwell="600" class="setting-dwell-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">短按集氣 (0.6秒)</button>
+            <button data-dwell="1200" class="setting-dwell-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">長按集氣 (1.2秒)</button>
+          </div>
+        </div>
+
+        <!-- 2. 全域防連點冷卻時間 -->
+        <div>
+          <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">2. 全域防連點保護鎖（點一下後鎖定全畫面防手抖連按）：</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="setting-cooldown-group">
+            <button data-cooldown="0" class="setting-cooldown-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">0 秒 (關閉)</button>
+            <button data-cooldown="800" class="setting-cooldown-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">0.8 秒</button>
+            <button data-cooldown="1200" class="setting-cooldown-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">1.2 秒 (預設)</button>
+            <button data-cooldown="1800" class="setting-cooldown-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">1.8 秒 (高張力)</button>
+          </div>
+        </div>
+
+        <!-- 2.2 每回合練習題數設定 -->
+        <div>
+          <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">⭐ 每回合練習題數（集滿即開啟慶祝派對）：</label>
+          <div class="grid grid-cols-4 gap-2" id="setting-totalq-group">
+            <button data-totalq="3" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">3 題</button>
+            <button data-totalq="5" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">5 題 (預設)</button>
+            <button data-totalq="8" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">8 題</button>
+            <button data-totalq="10" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">10 題</button>
+          </div>
+        </div>
+
+        <!-- 2.5 魔法蛋長按裂開時間 -->
+        <div>
+          <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">🥚 魔法蛋長按裂開時間：</label>
+          <div class="grid grid-cols-3 gap-2.5" id="setting-egghold-group">
+            <button data-egghold="500" class="setting-egghold-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">0.5 秒 (輕鬆)</button>
+            <button data-egghold="800" class="setting-egghold-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">0.8 秒 (預設)</button>
+            <button data-egghold="1200" class="setting-egghold-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">1.2 秒 (穩定練習)</button>
+          </div>
+        </div>
+
+        <!-- 3. 提示強度 & 選項數量 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">3. 題目提示模式：</label>
+            <div class="grid grid-cols-2 gap-2" id="setting-hint-group">
+              <button data-hint="picture" class="setting-hint-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">圖卡＋語音</button>
+              <button data-hint="voice" class="setting-hint-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">純聽語音 (進階)</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">4. 選項數量：</label>
+            <div class="grid grid-cols-2 gap-2" id="setting-choice-group">
+              <button data-choices="2" class="setting-choice-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">2 選 1 (超大)</button>
+              <button data-choices="3" class="setting-choice-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">3 選 1 (挑戰)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. 語音朗讀速度 -->
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-sm sm:text-base font-black text-slate-800">5. 語音朗讀速度：</label>
+            <span id="speech-rate-label" class="text-sm font-black text-amber-700 bg-amber-100 px-3 py-0.5 rounded-full">0.85x (正常)</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mb-2" id="setting-rate-presets">
+            <button data-rate="0.75" class="setting-rate-btn py-2 px-2 rounded-xl border-2 font-bold text-xs sm:text-sm">🐢 慢速 (0.75x)</button>
+            <button data-rate="0.85" class="setting-rate-btn py-2 px-2 rounded-xl border-2 font-bold text-xs sm:text-sm">😊 正常 (0.85x)</button>
+            <button data-rate="1" class="setting-rate-btn py-2 px-2 rounded-xl border-2 font-bold text-xs sm:text-sm">🐇 稍快 (1.0x)</button>
+          </div>
+          <input id="speech-rate-slider" type="range" min="0.7" max="1.0" step="0.05" value="0.85"
+                 class="w-full accent-amber-500 h-3 bg-amber-100 rounded-lg cursor-pointer" />
+        </div>
+
+        <!-- 6. 自訂新增注音表單 -->
+        <div class="bg-sky-50/90 p-4 rounded-3xl border-2 border-sky-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-black text-sky-900">➕ 新增自訂注音（自動永久儲存）</h3>
+            <span class="text-xs font-bold text-sky-700">支援 iPad 相簿選圖</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">注音符號 *</label>
+              <input id="custom-symbol-input" type="text" maxlength="2" placeholder="例如：ㄈ"
+                     oninput="updateCustomSpeechPreview()"
+                     class="w-full px-3 py-2 rounded-xl border-2 border-sky-200 bg-white font-black text-lg text-center focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">聯想詞彙 *</label>
+              <input id="custom-word-input" type="text" maxlength="8" placeholder="例如：飛機"
+                     oninput="updateCustomSpeechPreview()"
+                     class="w-full px-3 py-2 rounded-xl border-2 border-sky-200 bg-white font-bold text-base focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-xs font-black text-slate-700 mb-1">代表圖示 Emoji（選填）</label>
+              <input id="custom-emoji-input" type="text" maxlength="4" placeholder="例如：✈️"
+                     class="w-full px-3 py-2 rounded-xl border-2 border-sky-200 bg-white font-bold text-lg text-center focus:outline-none focus:border-sky-400" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <label class="flex-1 cursor-pointer bg-white border-2 border-dashed border-sky-300 hover:border-sky-500 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+              <span id="custom-file-label" class="text-xs sm:text-sm font-bold text-sky-800 truncate">📷 上傳圖卡照片（選填，自動壓縮）</span>
+              <input id="custom-image-input" type="file" accept="image/*" class="hidden" onchange="handleCustomImageUpload(event)" />
+              <span class="text-xs font-black bg-sky-100 text-sky-800 px-2.5 py-1 rounded-lg shrink-0">選擇圖片</span>
+            </label>
+            <img id="custom-image-preview" src="" alt="預覽" class="hidden w-12 h-12 rounded-xl object-cover border-2 border-sky-300 bg-white shrink-0" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white/90 px-3 py-2 rounded-xl border border-sky-200">
+            <span id="custom-speech-preview" class="text-xs sm:text-sm font-black text-slate-700">語音將唸出：請輸入注音與詞彙</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="previewCustomSpeech()"
+                      class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black text-xs sm:text-sm">
+                🔊 試聽
+              </button>
+              <button type="button" onclick="addCustomSymbol()"
+                      class="px-4 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-black text-xs sm:text-sm shadow">
+                ➕ 新增注音
+              </button>
+            </div>
+          </div>
+          <p id="custom-add-msg" class="text-xs font-black hidden"></p>
+        </div>
+
+        <!-- 7. 練習注音題庫勾選 -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label id="checklist-count-label" class="text-sm sm:text-base font-black text-slate-800">7. 今日練習注音（至少勾選 2 個）：</label>
+            <div class="flex gap-1.5">
+              <button onclick="selectPresetSymbols('all')" class="text-xs font-black px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200">全選</button>
+              <button onclick="selectPresetSymbols('first4')" class="text-xs font-black px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200">只選前 4 個</button>
+            </div>
+          </div>
+          <div id="symbol-checklist" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+            <!-- JS 動態產生所有內建＋自訂圖卡選項 -->
+          </div>
+          <p id="checklist-warning" class="text-rose-600 text-xs font-black mt-2 hidden">⚠️ 請至少勾選 2 個注音符號才能進行配對遊戲喔！</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+        <button onclick="closeTeacherModal()" class="candy-btn px-7 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-lg border-2 border-b-4 border-emerald-700 shadow">
+          完成並回到遊戲 ✓
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 集滿星星慶祝派對彈窗 -->
+  <div id="party-modal" class="fixed inset-0 bg-sky-950/55 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-gradient-to-b from-amber-50 to-white rounded-[2.5rem] p-7 sm:p-9 max-w-md w-full text-center shadow-2xl border-8 border-amber-300 relative">
+      <div class="text-7xl mb-2 animate-bounce">🎉</div>
+      <h2 class="text-3xl sm:text-4xl font-black text-amber-600 mb-2">太棒了！大成功！</h2>
+      <p id="party-subtitle" class="text-lg font-bold text-slate-600 mb-5">你集滿 5 顆閃亮亮星星了！<br>啵啵怪獸為你跳舞慶祝！</p>
+      <div id="party-stars-row" class="flex justify-center flex-wrap text-4xl gap-2 mb-6">
+        <span class="animate-bounce" style="animation-delay:0s">⭐</span>
+        <span class="animate-bounce" style="animation-delay:0.1s">⭐</span>
+        <span class="animate-bounce" style="animation-delay:0.2s">⭐</span>
+        <span class="animate-bounce" style="animation-delay:0.3s">⭐</span>
+        <span class="animate-bounce" style="animation-delay:0.4s">⭐</span>
+      </div>
+      <div class="flex flex-col gap-3">
+        <button type="button" onclick="restartFromParty()"
+                class="candy-btn w-full py-4 rounded-3xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-500 hover:to-orange-500 text-amber-950 font-black text-2xl border-4 border-b-8 border-amber-600 shadow-lg">
+          🔄 再玩一次
+        </button>
+        <button type="button" onclick="returnToMenuFromParty()"
+                class="candy-btn w-full py-3.5 rounded-3xl bg-sky-100 hover:bg-sky-200 text-sky-900 font-black text-xl border-4 border-b-6 border-sky-300 shadow">
+          🏠 換個玩法
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. 內建 9 個注音符號資料（已移除 ㄩ，ㄠ 修正為祈禱ㄠ）
+     * ============================================================================
+     */
+    const BUILTIN_PHONETIC_DATA = [
+      {
+        id: 'bo', symbol: 'ㄅ', word: '包子', speech: 'ㄅ，包子ㄅ',
+        file: '1.png', fallbackFile: 'image_f41051.png', cropType: 'left',
+        emoji: '🥟', color: '#EF4444', pastelBg: '#FEF2F2', borderCol: '#FCA5A5'
+      },
+      {
+        id: 'te', symbol: 'ㄊ', word: '舌頭', speech: 'ㄊ，舌頭ㄊ',
+        file: '1.png', fallbackFile: 'image_f41051.png', cropType: 'right',
+        emoji: '👅', color: '#F97316', pastelBg: '#FFF7ED', borderCol: '#FDBA74'
+      },
+      {
+        id: 'po', symbol: 'ㄆ', word: '葡萄', speech: 'ㄆ，葡萄ㄆ',
+        file: '2.png', fallbackFile: 'image_f41069.png', cropType: 'top',
+        emoji: '🍇', color: '#9333EA', pastelBg: '#FAF5FF', borderCol: '#D8B4FE'
+      },
+      {
+        id: 'mo', symbol: 'ㄇ', word: '貓咪', speech: 'ㄇ，貓咪ㄇ',
+        file: '2.png', fallbackFile: 'image_f41069.png', cropType: 'bottom',
+        emoji: '🐱', color: '#EC4899', pastelBg: '#FDF2F8', borderCol: '#F9A8D4'
+      },
+      {
+        id: 'yi', symbol: 'ㄧ', word: '衣服', speech: 'ㄧ，衣服ㄧ',
+        file: '3.png', fallbackFile: 'image_f41089.png', cropType: 'left',
+        emoji: '👕', color: '#2563EB', pastelBg: '#EFF6FF', borderCol: '#93C5FD'
+      },
+      {
+        id: 'de', symbol: 'ㄉ', word: '刀子', speech: 'ㄉ，刀子ㄉ',
+        file: '4.png', fallbackFile: 'image_f4108c.png', cropType: 'left',
+        emoji: '🔪', color: '#4F46E5', pastelBg: '#EEF2FF', borderCol: '#A5B4FC'
+      },
+      {
+        id: 'eh', symbol: 'ㄝ', word: '葉子', speech: 'ㄝ，葉子ㄝ',
+        file: '4.png', fallbackFile: 'image_f4108c.png', cropType: 'right',
+        emoji: '🍃', color: '#16A34A', pastelBg: '#F0FDF4', borderCol: '#86EFAC'
+      },
+      {
+        id: 'wu', symbol: 'ㄨ', word: '烏龜', speech: 'ㄨ，烏龜ㄨ',
+        file: '5.png', fallbackFile: 'image_f4108e.png', cropType: 'left',
+        emoji: '🐢', color: '#0D9488', pastelBg: '#F0FDFA', borderCol: '#5EEAD4'
+      },
+      {
+        id: 'ao', symbol: 'ㄠ', word: '祈禱', speech: 'ㄠ，祈禱ㄠ',
+        file: '5.png', fallbackFile: 'image_f4108e.png', cropType: 'right',
+        emoji: '🙏', color: '#E11D48', pastelBg: '#FFF1F2', borderCol: '#FDA4AF'
+      }
+    ];
+
+    const STORAGE_KEY_SETTINGS = 'zhuyin_magic_settings_v2';
+    const STORAGE_KEY_CUSTOM = 'zhuyin_magic_custom_symbols_v2';
+    let customSymbols = [];
+    let pendingCustomImageBase64 = '';
+
+    /** 取得全部注音（內建 9 個 ＋ 老師自訂） */
+    function getAllPhoneticData() {
+      return [...BUILTIN_PHONETIC_DATA, ...customSymbols];
+    }
+
+    /**
+     * ============================================================================
+     * 2. CSS 定位裁切與自動備援圖卡引擎（支援自訂上傳圖片與繪本插畫備援）
+     * ============================================================================
+     */
+    function handleCardImgError(imgEl, fallbackFile) {
+      if (!imgEl.dataset.triedFallback && fallbackFile) {
+        imgEl.dataset.triedFallback = '1';
+        imgEl.src = fallbackFile;
+      } else {
+        // 找不到外部圖片時，隱藏圖片層並顯示可愛繪本備援卡
+        imgEl.style.display = 'none';
+        const fallbackDiv = imgEl.parentElement && imgEl.parentElement.nextElementSibling;
+        if (fallbackDiv) fallbackDiv.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * 渲染單張注音圖像卡（支援自訂 Base64 圖片、CSS 定位精準裁切，找不到圖檔自動降級為繪本插畫卡）
+     */
+    function renderPictureCardHTML(item, sizeClass = 'w-full h-full') {
+      // 老師自訂新增的注音
+      if (item.isCustom) {
+        if (item.customImage) {
+          return `
+            <div class="${sizeClass} bg-white rounded-3xl overflow-hidden relative shadow-inner flex items-center justify-center p-1">
+              <img src="${item.customImage}" alt="${item.symbol} ${item.word}"
+                   class="w-full h-full object-contain rounded-2xl" />
+            </div>
+          `;
+        }
+        return `
+          <div class="${sizeClass} rounded-3xl flex flex-col items-center justify-center p-2 border-4 shadow-inner relative"
+               style="background-color: ${item.pastelBg || '#F0F9FF'}; border-color: ${item.borderCol || '#7DD3FC'};">
+            ${item.emoji ? `<div class="absolute top-1.5 right-2 text-2xl sm:text-3xl opacity-95 drop-shadow-sm">${item.emoji}</div>` : ''}
+            <span class="zhuyin-font text-6xl sm:text-7xl drop-shadow-sm" style="color: ${item.color || '#E11D48'};">${item.symbol}</span>
+            <span class="mt-1 px-3 py-0.5 rounded-full bg-white/90 text-slate-700 font-black text-xs sm:text-sm shadow-sm">${item.word}</span>
+          </div>
+        `;
+      }
+
+      let imgStyle = '';
+      if (item.cropType === 'left') {
+        imgStyle = 'width: 200%; height: 100%; max-width: none; position: absolute; left: 0; top: 0; object-fit: fill;';
+      } else if (item.cropType === 'right') {
+        imgStyle = 'width: 200%; height: 100%; max-width: none; position: absolute; left: -100%; top: 0; object-fit: fill;';
+      } else if (item.cropType === 'top') {
+        imgStyle = 'width: 100%; height: 200%; max-width: none; position: absolute; left: 0; top: 0; object-fit: fill;';
+      } else if (item.cropType === 'bottom') {
+        imgStyle = 'width: 100%; height: 200%; max-width: none; position: absolute; left: 0; top: -100%; object-fit: fill;';
+      }
+
+      return `
+        <div class="${sizeClass} bg-white rounded-3xl overflow-hidden relative shadow-inner">
+          <!-- CSS 定位裁切層 -->
+          <div class="w-full h-full relative overflow-hidden rounded-2xl">
+            <img src="${item.file}"
+                 alt="${item.symbol} ${item.word}"
+                 style="${imgStyle}"
+                 onerror="handleCardImgError(this, '${item.fallbackFile}')" />
+          </div>
+          <!-- 繪本風備援插畫卡（僅在圖片載入失敗時顯示） -->
+          <div class="hidden absolute inset-0 rounded-3xl flex flex-col items-center justify-center p-2 border-4"
+               style="background-color: ${item.pastelBg}; border-color: ${item.borderCol};">
+            <div class="absolute top-1.5 right-2 text-2xl sm:text-3xl opacity-95 drop-shadow-sm">${item.emoji}</div>
+            <span class="zhuyin-font text-6xl sm:text-7xl drop-shadow-sm" style="color: #E11D48;">${item.symbol}</span>
+            <span class="mt-1 px-3 py-0.5 rounded-full bg-white/90 text-slate-700 font-black text-xs sm:text-sm shadow-sm">${item.word}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 3. Web Audio API 繪本風音效合成器 & 台灣國語語音朗讀
+     * ============================================================================
+     */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSFX(type) {
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+
+        if (type === 'chime') {
+          // 溫暖木琴答對和弦
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.075);
+            gain.gain.setValueAtTime(0.2, now + i * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.075);
+            osc.stop(now + i * 0.075 + 0.36);
+          });
+        } else if (type === 'pop') {
+          // 泡泡啵一聲
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.09);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } else if (type === 'boing') {
+          // 可愛溫柔的「噗～」彈回音（絕不刺耳）
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(175, now + 0.22);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.23);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'fanfare') {
+          // 集滿 5 顆星派對勝利號角
+          const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const times = [0, 0.12, 0.24, 0.38, 0.56, 0.7];
+          melody.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + times[i]);
+            gain.gain.setValueAtTime(0.22, now + times[i]);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + times[i] + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + times[i]);
+            osc.stop(now + times[i] + 0.36);
+          });
+        } else if (type === 'tick') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.1);
+        } else if (type === 'crack') {
+          // 清脆的蛋殼龜裂「喀滋」音效
+          const bufferSize = ctx.sampleRate * 0.08;
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+          }
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(2200, now);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = gameState.speechRate;
+      u.pitch = 1.12;
+      window.speechSynthesis.speak(u);
+    }
+
+    /**
+     * ============================================================================
+     * 4. 遊戲狀態與預設設定（預設：直接輕點 0 秒 + 1.2 秒全域防連點保護鎖）
+     * ============================================================================
+     */
+    const gameState = {
+      mode: 'monster',       // 'monster' | 'magic' | 'bubble'
+      dwellMs: 0,            // 預設 0 秒（直接輕點）
+      cooldownMs: 1200,      // 預設 1.2 秒全域防連點冷卻鎖
+      eggHoldMs: 800,        // 魔法蛋長按裂開時間（預設 0.8 秒）
+      totalQuestions: 5,     // 每回合題數（3 / 5 / 8 / 10）
+      hintMode: 'picture',   // 'picture' | 'voice'
+      choiceCount: 2,        // 預設 2 選 1
+      speechRate: 0.85,      // 預設 0.85x 清晰慢速
+      activeIds: BUILTIN_PHONETIC_DATA.map(d => d.id),
+      stars: 0,              // 目前集到的星星數
+      isGlobalLocked: false,
+      isTransitioning: false,
+      currentTarget: null,
+      currentOptions: [],
+      lastTargetId: null,
+      eggHatched: false,
+      chestCount: 0
+    };
+
+    /** 儲存設定與自訂注音至 localStorage */
+    function saveSettingsToStorage() {
+      try {
+        const payload = {
+          dwellMs: gameState.dwellMs,
+          cooldownMs: gameState.cooldownMs,
+          eggHoldMs: gameState.eggHoldMs,
+          totalQuestions: gameState.totalQuestions,
+          hintMode: gameState.hintMode,
+          choiceCount: gameState.choiceCount,
+          speechRate: gameState.speechRate,
+          activeIds: gameState.activeIds
+        };
+        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(payload));
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customSymbols));
+      } catch (e) {
+        console.warn('無法儲存設定至 localStorage（可能容量已滿）：', e);
+      }
+    }
+
+    /** 從 localStorage 載入設定與自訂注音 */
+    function loadSettingsFromStorage() {
+      try {
+        const savedCustom = localStorage.getItem(STORAGE_KEY_CUSTOM);
+        if (savedCustom) {
+          const parsed = JSON.parse(savedCustom);
+          if (Array.isArray(parsed)) customSymbols = parsed;
+        }
+        const savedSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+        if (savedSettings) {
+          const s = JSON.parse(savedSettings);
+          if (typeof s.dwellMs === 'number') gameState.dwellMs = s.dwellMs;
+          if (typeof s.cooldownMs === 'number') gameState.cooldownMs = s.cooldownMs;
+          if (typeof s.eggHoldMs === 'number') gameState.eggHoldMs = s.eggHoldMs;
+          if ([3, 5, 8, 10].includes(s.totalQuestions)) gameState.totalQuestions = s.totalQuestions;
+          if (s.hintMode === 'picture' || s.hintMode === 'voice') gameState.hintMode = s.hintMode;
+          if (s.choiceCount === 2 || s.choiceCount === 3) gameState.choiceCount = s.choiceCount;
+          if (typeof s.speechRate === 'number') gameState.speechRate = s.speechRate;
+          if (Array.isArray(s.activeIds)) {
+            const validIds = getAllPhoneticData().map(d => d.id);
+            const filtered = s.activeIds.filter(id => validIds.includes(id));
+            if (filtered.length >= 2) gameState.activeIds = filtered;
+          }
+        }
+      } catch (e) {
+        console.warn('讀取設定失敗，使用預設值：', e);
+      }
+    }
+
+    let globalLockTimer = null;
+
+    /**
+     * 啟動全域防連點冷卻鎖：防止腦麻學生手抖或重複拍打誤觸下一題
+     */
+    function triggerGlobalCooldown(customDuration = null) {
+      const duration = customDuration !== null ? customDuration : gameState.cooldownMs;
+      if (duration <= 0) return;
+
+      gameState.isGlobalLocked = true;
+      document.querySelectorAll('.game-interactive').forEach(el => el.classList.add('global-locked'));
+
+      const badge = document.getElementById('cooldown-badge');
+      if (badge) {
+        badge.textContent = '⏳ 保護鎖定中，等一下下喔...';
+        badge.classList.add('bg-amber-100', 'text-amber-800');
+      }
+
+      if (globalLockTimer) clearTimeout(globalLockTimer);
+      globalLockTimer = setTimeout(() => {
+        gameState.isGlobalLocked = false;
+        document.querySelectorAll('.game-interactive').forEach(el => el.classList.remove('global-locked'));
+        if (badge) {
+          badge.textContent = '🛡️ 防連點保護：輕點一下即可作答';
+          badge.classList.remove('bg-amber-100', 'text-amber-800');
+        }
+      }, duration);
+    }
+
+    /**
+     * 統一按鈕互動綁定（支援 0 秒直接輕點 或 0.6s/1.2s 長按集氣）
+     */
+    function bindGameButton(element, onTrigger) {
+      if (!element) return;
+      let animFrame = null;
+      let startTime = null;
+      let lastTick = 0;
+      const fillEl = element.querySelector('.dwell-fill');
+
+      const resetDwell = () => {
+        if (animFrame) cancelAnimationFrame(animFrame);
+        animFrame = null;
+        startTime = null;
+        element.classList.remove('is-dwelling');
+        if (fillEl) fillEl.style.height = '0%';
+      };
+
+      const onDown = (e) => {
+        if (e.button && e.button !== 0) return;
+        if (gameState.isGlobalLocked || gameState.isTransitioning) return;
+        if (element.classList.contains('wrong-dimmed')) return;
+
+        getAudioCtx();
+
+        // 若為 0 秒直接輕點模式：立即觸發並啟動全域防連點保護鎖
+        if (gameState.dwellMs <= 0) {
+          triggerGlobalCooldown();
+          onTrigger(element);
+          return;
+        }
+
+        // 長按集氣模式
+        element.classList.add('is-dwelling');
+        startTime = performance.now();
+        lastTick = 0;
+
+        const step = (now) => {
+          if (!startTime) return;
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / gameState.dwellMs, 1);
+          if (fillEl) fillEl.style.height = `${progress * 100}%`;
+
+          if (elapsed - lastTick > 240 && progress < 1) {
+            playSFX('tick');
+            lastTick = elapsed;
+          }
+
+          if (progress >= 1) {
+            resetDwell();
+            triggerGlobalCooldown();
+            onTrigger(element);
+          } else {
+            animFrame = requestAnimationFrame(step);
+          }
+        };
+        animFrame = requestAnimationFrame(step);
+      };
+
+      element.addEventListener('pointerdown', onDown);
+      element.addEventListener('pointerup', resetDwell);
+      element.addEventListener('pointerleave', resetDwell);
+      element.addEventListener('pointercancel', resetDwell);
+    }
+
+    /**
+     * ============================================================================
+     * 5. 彩帶、星星與愛心粒子特效系統
+     * ============================================================================
+     */
+    const fxCanvas = document.getElementById('fx-canvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFx);
+    resizeFx();
+
+    function spawnBurst(x, y, count = 42, theme = 'rainbow') {
+      const palettes = {
+        rainbow: ['#FACC15', '#FB7185', '#38BDF8', '#4ADE80', '#C084FC', '#FB923C'],
+        bubble: ['#38BDF8', '#7DD3FC', '#E0F2FE', '#FDE047', '#F472B6', '#FFFFFF'],
+        magic: ['#FDE047', '#F59E0B', '#EC4899', '#A855F7', '#38BDF8']
+      };
+      const colors = palettes[theme] || palettes.rainbow;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 3 + Math.random() * 8.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.5,
+          size: 7 + Math.random() * 9,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          gravity: 0.16,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2,
+          kind: Math.random() > 0.5 ? 'circle' : 'rect'
+        });
+      }
+    }
+
+    function animateParticles() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.rot += p.vRot;
+        p.alpha -= 0.015;
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        fxCtx.save();
+        fxCtx.globalAlpha = p.alpha;
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color;
+        if (p.kind === 'circle') {
+          fxCtx.beginPath();
+          fxCtx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+          fxCtx.fill();
+        } else {
+          fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        }
+        fxCtx.restore();
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    /**
+     * ============================================================================
+     * 6. 星星獎勵進度與題目生成
+     * ============================================================================
+     */
+    function updateStarBars() {
+      const total = gameState.totalQuestions;
+      const current = gameState.stars;
+
+      const renderStars = (isMobile = false) => {
+        // 題數 <= 5 顯示完整星星列；題數 8 或 10 顯示精簡星星＋「目前 / 總題數」清晰計數
+        if (total <= 5) {
+          let html = '';
+          for (let i = 0; i < total; i++) {
+            html += i < current
+              ? `<span class="inline-block transform scale-125 transition-all duration-300 drop-shadow">⭐</span>`
+              : `<span class="inline-block opacity-25">⭐</span>`;
+          }
+          return html;
+        } else {
+          const maxIcons = isMobile ? 5 : total;
+          let html = `<span class="text-xs sm:text-sm font-black text-amber-800 mr-1">${current} / ${total}</span>`;
+          if (isMobile) {
+            html += `<span class="text-lg">⭐</span>`;
+          } else {
+            for (let i = 0; i < maxIcons; i++) {
+              html += i < current
+                ? `<span class="inline-block text-base transform scale-110 transition-all">⭐</span>`
+                : `<span class="inline-block text-base opacity-25">⭐</span>`;
+            }
+          }
+          return html;
+        }
+      };
+      const desktop = document.getElementById('star-bar');
+      const mobile = document.getElementById('star-bar-mobile');
+      if (desktop) desktop.innerHTML = renderStars(false);
+      if (mobile) mobile.innerHTML = renderStars(true);
+    }
+
+    function awardStarAndContinue(delayMs = 1400) {
+      gameState.stars += 1;
+      updateStarBars();
+
+      if (gameState.stars >= gameState.totalQuestions) {
+        setTimeout(() => {
+          // 徹底解除所有防連點鎖定與過場鎖定，確保慶祝視窗按鈕一點就有反應
+          if (globalLockTimer) clearTimeout(globalLockTimer);
+          gameState.isGlobalLocked = false;
+          gameState.isTransitioning = false;
+          document.querySelectorAll('.global-locked').forEach(el => el.classList.remove('global-locked'));
+
+          // 更新慶祝視窗文案與星星數
+          const sub = document.getElementById('party-subtitle');
+          if (sub) sub.innerHTML = `你集滿 ${gameState.totalQuestions} 顆閃亮亮星星了！<br>啵啵怪獸為你跳舞慶祝！`;
+          const row = document.getElementById('party-stars-row');
+          if (row) {
+            const showCount = Math.min(gameState.totalQuestions, 10);
+            row.innerHTML = Array.from({ length: showCount }, (_, i) =>
+              `<span class="animate-bounce" style="animation-delay:${(i % 5) * 0.1}s">⭐</span>`
+            ).join('');
+          }
+
+          playSFX('fanfare');
+          spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.35, 65, 'rainbow');
+          spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.35, 65, 'rainbow');
+          speakText(`太棒了！你集滿${gameState.totalQuestions}顆星星了！你好厲害喔！`);
+          const modal = document.getElementById('party-modal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }, 750);
+      } else {
+        setTimeout(() => nextQuestion(), delayMs);
+      }
+    }
+
+    /**
+     * 慶祝彈窗：按下「🔄 再玩一次」立即重置並開始新一輪
+     */
+    function restartFromParty() {
+      if (globalLockTimer) clearTimeout(globalLockTimer);
+      gameState.isGlobalLocked = false;
+      gameState.isTransitioning = false;
+      gameState.stars = 0;
+      particles = []; // 清除畫面殘留彩帶
+      updateStarBars();
+
+      const modal = document.getElementById('party-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      nextQuestion();
+    }
+
+    /**
+     * 慶祝彈窗：按下「🏠 換個玩法」切換到下一個可愛模式
+     */
+    function returnToMenuFromParty() {
+      if (globalLockTimer) clearTimeout(globalLockTimer);
+      gameState.isGlobalLocked = false;
+      gameState.isTransitioning = false;
+      gameState.stars = 0;
+      particles = [];
+      updateStarBars();
+
+      const modal = document.getElementById('party-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+
+      const nextModeMap = { monster: 'magic', magic: 'bubble', bubble: 'monster' };
+      switchMode(nextModeMap[gameState.mode] || 'monster');
+    }
+
+    function getActivePool() {
+      const all = getAllPhoneticData();
+      const pool = all.filter(d => gameState.activeIds.includes(d.id));
+      return pool.length >= 2 ? pool : all;
+    }
+
+    function nextQuestion() {
+      gameState.isTransitioning = false;
+      gameState.eggHatched = false;
+
+      const pool = getActivePool();
+      let candidates = pool.filter(d => d.id !== gameState.lastTargetId);
+      if (candidates.length === 0) candidates = pool;
+      const target = candidates[Math.floor(Math.random() * candidates.length)];
+
+      gameState.currentTarget = target;
+      gameState.lastTargetId = target.id;
+
+      const distractors = pool.filter(d => d.id !== target.id).sort(() => Math.random() - 0.5);
+      const count = Math.min(gameState.choiceCount - 1, distractors.length);
+      const options = [target, ...distractors.slice(0, count)].sort(() => Math.random() - 0.5);
+      gameState.currentOptions = options;
+
+      renderCurrentScreen();
+
+      // 每一題一出現，自動先完整唸出一遍注音語音（例如：ㄅ，包子ㄅ）
+      setTimeout(() => {
+        speakText(target.speech);
+      }, 220);
+    }
+
+    /**
+     * ============================================================================
+     * 7. 軟萌繪本風 SVG 啵啵小怪獸產生器
+     * ============================================================================
+     */
+    function getMonsterSVG(mood = 'idle') {
+      const isHappy = mood === 'happy';
+      const isConfused = mood === 'confused';
+      const animClass = isHappy ? 'monster-happy' : (isConfused ? 'monster-confused' : 'monster-idle');
+
+      // 眼睛：開心時變成粉紅愛心眼
+      const eyesSVG = isHappy
+        ? `
+          <text x="68" y="96" font-size="28" text-anchor="middle">💖</text>
+          <text x="132" y="96" font-size="28" text-anchor="middle">💖</text>
+        `
+        : `
+          <g class="monster-eye">
+            <circle cx="72" cy="88" r="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="3.5"/>
+            <circle cx="75" cy="88" r="7.5" fill="#1E293B"/>
+            <circle cx="78" cy="84" r="3" fill="#FFFFFF"/>
+          </g>
+          <g class="monster-eye">
+            <circle cx="128" cy="88" r="16" fill="#FFFFFF" stroke="#0F766E" stroke-width="3.5"/>
+            <circle cx="125" cy="88" r="7.5" fill="#1E293B"/>
+            <circle cx="128" cy="84" r="3" fill="#FFFFFF"/>
+          </g>
+        `;
+
+      // 嘴巴：期待張嘴 / 開心大笑 / 歪頭微笑
+      const mouthSVG = isHappy
+        ? `<path d="M74,116 Q100,148 126,116 Z" fill="#FB7185" stroke="#BE123C" stroke-width="4" stroke-linejoin="round"/>`
+        : isConfused
+        ? `<path d="M84,124 Q100,116 116,124" fill="none" stroke="#0F766E" stroke-width="5" stroke-linecap="round"/>`
+        : `<ellipse id="monster-mouth-target" cx="100" cy="124" rx="28" ry="18" fill="#9F1239" stroke="#881337" stroke-width="4"/>
+           <path d="M82,132 Q100,142 118,132" fill="#FDA4AF"/>`;
+
+      return `
+        <div id="monster-wrapper" class="${animClass} inline-block">
+          <svg width="168" height="150" viewBox="0 0 200 175" class="drop-shadow-lg">
+            <!-- 可愛小角 -->
+            <path d="M62,56 Q44,24 68,26 Q78,30 78,48 Z" fill="#FDE047" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M138,56 Q156,24 132,26 Q122,30 122,48 Z" fill="#FDE047" stroke="#D97706" stroke-width="4" stroke-linejoin="round"/>
+            <!-- 圓滾滾薄荷綠身體 -->
+            <path d="M28,158 C24,62 62,38 100,38 C138,38 176,62 172,158 C172,166 28,166 28,158 Z"
+                  fill="#6EE7B7" stroke="#0D9488" stroke-width="5.5"/>
+            <!-- 淺奶油色小肚子 -->
+            <ellipse cx="100" cy="144" rx="46" ry="20" fill="#ECFDF5" opacity="0.85"/>
+            <!-- 可愛小手手 -->
+            <ellipse cx="32" cy="118" rx="14" ry="10" transform="rotate(-25 32 118)" fill="#6EE7B7" stroke="#0D9488" stroke-width="4.5"/>
+            <ellipse cx="168" cy="118" rx="14" ry="10" transform="rotate(25 168 118)" fill="#6EE7B7" stroke="#0D9488" stroke-width="4.5"/>
+            <!-- 腮紅 -->
+            <ellipse cx="52" cy="108" rx="11" ry="6.5" fill="#FDA4AF" opacity="0.75"/>
+            <ellipse cx="148" cy="108" rx="11" ry="6.5" fill="#FDA4AF" opacity="0.75"/>
+            ${eyesSVG}
+            ${mouthSVG}
+          </svg>
+        </div>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * 8. 三大繪本風遊戲模式渲染
+     * ============================================================================
+     */
+    function switchMode(newMode) {
+      gameState.mode = newMode;
+      const styles = {
+        monster: { active: 'bg-emerald-400 text-emerald-950 border-emerald-600 shadow-md', idle: 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50' },
+        magic:   { active: 'bg-purple-400 text-white border-purple-600 shadow-md', idle: 'bg-white text-slate-600 border-slate-200 hover:bg-purple-50' },
+        bubble:  { active: 'bg-sky-400 text-sky-950 border-sky-600 shadow-md', idle: 'bg-white text-slate-600 border-slate-200 hover:bg-sky-50' }
+      };
+
+      ['monster', 'magic', 'bubble'].forEach(m => {
+        const btn = document.getElementById(`tab-${m}`);
+        if (!btn) return;
+        btn.className = `mode-tab candy-btn px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl font-black text-sm sm:text-base flex items-center gap-1.5 border-2 border-b-4 ${m === newMode ? styles[m].active : styles[m].idle}`;
+      });
+
+      nextQuestion();
+    }
+
+    function renderCurrentScreen() {
+      const stage = document.getElementById('game-stage');
+      if (!gameState.currentTarget) return;
+
+      if (gameState.mode === 'monster') renderMonsterMode(stage);
+      else if (gameState.mode === 'magic') renderMagicMode(stage);
+      else if (gameState.mode === 'bubble') renderBubbleMode(stage);
+    }
+
+    /**
+     * 模式 1：👾 餵食小怪獸（上中下分區＋左右極端分離，方便觀察是否亂選）
+     */
+    function renderMonsterMode(stage) {
+      const target = gameState.currentTarget;
+      const isVoiceOnly = gameState.hintMode === 'voice';
+      const isTwoChoices = gameState.currentOptions.length === 2;
+
+      // 左右按鈕柔和但高對比的糖果配色（左暖黃、右天空藍、第三個粉紅）
+      const candyThemes = [
+        { bg: 'bg-gradient-to-b from-amber-100 to-yellow-200', border: 'border-amber-400', tagBg: 'bg-amber-50/90 text-amber-800' },
+        { bg: 'bg-gradient-to-b from-sky-100 to-blue-200', border: 'border-sky-400', tagBg: 'bg-sky-50/90 text-sky-800' },
+        { bg: 'bg-gradient-to-b from-pink-100 to-rose-200', border: 'border-pink-400', tagBg: 'bg-pink-50/90 text-pink-800' }
+      ];
+
+      stage.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-between py-1 sm:py-2">
+          
+          <!-- 上方中央：啵啵小怪獸 ＋ 目標圖像注音卡 -->
+          <div class="flex flex-col items-center justify-center w-full">
+            <div class="flex flex-row items-center justify-center gap-4 sm:gap-8">
+              <!-- 啵啵小怪獸 -->
+              <div class="flex flex-col items-center">
+                <div id="monster-slot">
+                  ${getMonsterSVG('idle')}
+                </div>
+              </div>
+
+              <!-- 目標圖像注音卡（點一下重聽語音） -->
+              <button type="button" onclick="speakText('${target.speech}')"
+                      class="candy-btn bg-white p-2.5 sm:p-3.5 rounded-[2rem] shadow-xl border-4 border-amber-300 flex flex-col items-center hover:scale-105"
+                      title="點我再聽一次聲音">
+                ${isVoiceOnly ? `
+                  <div class="w-32 h-32 sm:w-44 sm:h-44 rounded-3xl bg-amber-50 border-4 border-dashed border-amber-300 flex flex-col items-center justify-center">
+                    <span class="text-5xl sm:text-6xl animate-pulse">🔊</span>
+                    <span class="text-xs sm:text-sm font-black text-amber-800 mt-1.5">點我聽聲音！</span>
+                  </div>
+                ` : `
+                  <div class="w-32 h-32 sm:w-44 sm:h-44">
+                    ${renderPictureCardHTML(target)}
+                  </div>
+                `}
+                <div class="mt-1.5 flex items-center gap-1.5 bg-amber-400 text-amber-950 px-4 py-0.5 rounded-full font-black text-sm sm:text-base shadow-sm">
+                  <span>🔊</span>
+                  <span>${isVoiceOnly ? '再聽一次' : target.word}</span>
+                </div>
+              </button>
+            </div>
+
+            <!-- 怪獸提示對話框 -->
+            <div id="monster-msg" class="bg-teal-600 text-white font-black px-5 py-1.5 rounded-full text-sm sm:text-lg shadow-md mt-2">
+              我想吃「${isVoiceOnly ? '這個聲音' : target.word}」的注音！
+            </div>
+          </div>
+
+          <!-- 下方左右兩側極端分離區：中間留出至少 30%～40% 超大空白區 -->
+          <div class="w-full flex items-center ${isTwoChoices ? 'justify-between px-[3vw]' : 'justify-around px-2'} pb-2 sm:pb-4 mt-auto">
+            ${gameState.currentOptions.map((opt, idx) => {
+              const theme = candyThemes[idx % candyThemes.length];
+              const widthClass = isTwoChoices ? 'w-[30vw] min-w-[140px] max-w-[270px]' : 'w-[28vw] min-w-[115px] max-w-[230px]';
+              return `
+                <button type="button" data-id="${opt.id}"
+                        class="game-interactive option-btn candy-btn ${widthClass} h-40 sm:h-56 ${theme.bg} rounded-[2.4rem] shadow-xl border-4 border-b-[10px] ${theme.border} flex items-center justify-center relative">
+                  <div class="dwell-fill"></div>
+                  <span class="zhuyin-font text-8xl sm:text-9xl z-10 drop-shadow-sm" style="color: ${opt.color};">${opt.symbol}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+        </div>
+      `;
+
+      document.querySelectorAll('.option-btn').forEach(btn => {
+        bindGameButton(btn, (selectedBtn) => {
+          const chosenId = selectedBtn.getAttribute('data-id');
+
+          if (chosenId === target.id) {
+            gameState.isTransitioning = true;
+            playSFX('chime');
+            speakText(`好棒喔！${target.speech}！`);
+
+            // 發射閃亮星星光球飛進小怪獸嘴巴
+            const btnRect = selectedBtn.getBoundingClientRect();
+            const monsterSlot = document.getElementById('monster-slot');
+            const mRect = monsterSlot ? monsterSlot.getBoundingClientRect() : { left: 120, top: 200, width: 150, height: 150 };
+
+            const orb = document.createElement('div');
+            orb.className = 'flying-orb text-5xl sm:text-6xl drop-shadow-lg';
+            orb.textContent = '🌟';
+            orb.style.left = `${btnRect.left + btnRect.width / 2 - 28}px`;
+            orb.style.top = `${btnRect.top + btnRect.height / 2 - 28}px`;
+            document.body.appendChild(orb);
+
+            requestAnimationFrame(() => {
+              orb.style.left = `${mRect.left + mRect.width / 2 - 24}px`;
+              orb.style.top = `${mRect.top + mRect.height * 0.65}px`;
+              orb.style.transform = 'scale(0.4) rotate(360deg)';
+              orb.style.opacity = '0.2';
+            });
+
+            selectedBtn.classList.add('ring-8', 'ring-emerald-400', 'bg-emerald-50');
+            spawnBurst(btnRect.left + btnRect.width / 2, btnRect.top + btnRect.height / 2, 45, 'rainbow');
+
+            // 怪獸咀嚼後開心大跳
+            setTimeout(() => {
+              orb.remove();
+              if (monsterSlot) {
+                monsterSlot.innerHTML = getMonsterSVG('happy');
+                const mw = document.getElementById('monster-wrapper');
+                if (mw) mw.classList.add('monster-chomp');
+              }
+              const msg = document.getElementById('monster-msg');
+              if (msg) {
+                msg.textContent = `啊姆啊姆！好好吃的「${target.symbol}」！💖`;
+                msg.className = 'bg-rose-500 text-white font-black px-5 py-1.5 rounded-full text-sm sm:text-lg shadow-md -mt-2';
+              }
+              spawnBurst(mRect.left + mRect.width / 2, mRect.top + mRect.height / 2, 40, 'magic');
+            }, 520);
+
+            awardStarAndContinue(2100);
+          } else {
+            // 無錯誤學習：溫柔搖晃變暗，怪獸歪頭鼓勵，正確按鈕閃金光
+            playSFX('boing');
+            speakText(`再試試看喔！${target.speech}`);
+            selectedBtn.classList.add('wrong-wobble', 'wrong-dimmed');
+
+            const monsterSlot = document.getElementById('monster-slot');
+            if (monsterSlot) monsterSlot.innerHTML = getMonsterSVG('confused');
+            const msg = document.getElementById('monster-msg');
+            if (msg) msg.textContent = '再試試看喔！找找發亮的卡片✨';
+
+            const correctBtn = document.querySelector(`.option-btn[data-id="${target.id}"]`);
+            if (correctBtn) correctBtn.classList.add('hint-glow');
+
+            setTimeout(() => {
+              selectedBtn.classList.remove('wrong-wobble', 'wrong-dimmed');
+              if (!gameState.isTransitioning && monsterSlot) {
+                monsterSlot.innerHTML = getMonsterSVG('idle');
+              }
+            }, 1500);
+          }
+        });
+      });
+    }
+
+    /**
+     * 模式 2：🥚 魔法蛋變身秀（直接長按魔法蛋，隨進度出現裂縫並裂開彈出圖像卡）
+     */
+    function renderMagicMode(stage) {
+      const target = gameState.currentTarget;
+
+      stage.innerHTML = `
+        <div class="w-full max-w-xl flex flex-col items-center justify-center text-center space-y-4">
+          <div class="bg-white/95 text-purple-800 px-6 py-2 rounded-full font-black text-base sm:text-xl border-2 border-purple-200 shadow-sm">
+            ${!gameState.eggHatched
+              ? '🥚 按住魔法蛋，幫它孵出來！'
+              : `✨ 孵出來了！是「${target.symbol}，${target.word}${target.symbol}」！`}
+          </div>
+
+          <!-- 中央超大互動魔法蛋 或 裂殼彈出圖像卡 -->
+          <div class="relative flex items-center justify-center h-72 sm:h-80 w-full">
+            ${!gameState.eggHatched ? `
+              <!-- 直接按住的超大魔法蛋（含外圈發光進度環與 SVG 漸進裂縫） -->
+              <div id="magic-egg-interactive"
+                   style="touch-action: none;"
+                   class="relative w-64 h-72 sm:w-72 sm:h-80 flex items-center justify-center cursor-pointer select-none">
+                <!-- 外圍發光集氣圓環 -->
+                <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 280 280">
+                  <circle cx="140" cy="140" r="126" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="10"/>
+                  <circle id="egg-progress-ring" cx="140" cy="140" r="126" fill="none" stroke="#F59E0B" stroke-width="12"
+                          stroke-dasharray="791.7" stroke-dashoffset="791.7" stroke-linecap="round"/>
+                </svg>
+
+                <!-- 可愛斑點 SVG 魔法蛋 -->
+                <div id="magic-egg-body" class="egg-wobble relative w-52 h-64 sm:w-60 sm:h-72 flex items-center justify-center">
+                  <svg viewBox="0 0 220 260" class="w-full h-full drop-shadow-2xl overflow-visible">
+                    <defs>
+                      <linearGradient id="eggGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#FEF3C7"/>
+                        <stop offset="50%" stop-color="#FCE7F3"/>
+                        <stop offset="100%" stop-color="#E9D5FF"/>
+                      </linearGradient>
+                      <filter id="goldGlow">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                          <feMergeNode in="blur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    <!-- 蛋身輪廓 -->
+                    <path d="M110,16 C168,16 204,96 204,162 C204,220 164,248 110,248 C56,248 16,220 16,162 C16,96 52,16 110,16 Z"
+                          fill="url(#eggGrad)" stroke="#FFFFFF" stroke-width="8"/>
+                    <!-- 可愛彩色斑點 -->
+                    <circle cx="62" cy="82" r="16" fill="#FDE047" opacity="0.65"/>
+                    <circle cx="164" cy="108" r="13" fill="#7DD3FC" opacity="0.65"/>
+                    <circle cx="152" cy="198" r="18" fill="#F9A8D4" opacity="0.6"/>
+                    <circle cx="58" cy="186" r="12" fill="#86EFAC" opacity="0.65"/>
+
+                    <!-- 裂縫階段 1（30% 出現） -->
+                    <path id="egg-crack-1" d="M108,84 L96,108 L114,124"
+                          fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+                          style="opacity: 0; transition: opacity 0.12s ease;"/>
+
+                    <!-- 裂縫階段 2（65% 出現大片鋸齒裂縫並透出金光） -->
+                    <g id="egg-crack-2" style="opacity: 0; transition: opacity 0.12s ease;">
+                      <path d="M24,132 L62,118 L92,140 L122,116 L154,142 L196,126"
+                            fill="none" stroke="#FDE047" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" filter="url(#goldGlow)"/>
+                      <path d="M24,132 L62,118 L92,140 L122,116 L154,142 L196,126"
+                            fill="none" stroke="#78350F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                  </svg>
+
+                  <!-- 蛋身上的超大紅色純注音 -->
+                  <span class="zhuyin-font text-8xl sm:text-9xl absolute z-10 pointer-events-none drop-shadow-md"
+                        style="color: #E11D48;">${target.symbol}</span>
+                </div>
+              </div>
+            ` : `
+              <!-- 孵化成功：上半部蛋殼飛走 + 圖像記憶卡從下半部蛋殼彈跳出來 -->
+              <div class="relative flex flex-col items-center justify-center w-72 h-72 sm:w-80 sm:h-80">
+                <!-- 旋轉飛走的上半部蛋殼 -->
+                <svg viewBox="0 0 220 130" class="egg-top-fly w-48 sm:w-52 absolute -top-4 z-30 pointer-events-none drop-shadow-lg">
+                  <path d="M110,12 C164,12 198,74 202,118 L154,126 L122,102 L92,126 L62,104 L18,118 C22,74 56,12 110,12 Z"
+                        fill="#FCE7F3" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+                </svg>
+
+                <!-- 彈跳出來的注音圖像記憶卡（完整置中、100% 無遮擋） -->
+                <div onclick="speakText('${target.speech}')"
+                     class="card-pop-in cursor-pointer w-60 h-60 sm:w-64 sm:h-64 bg-white p-2.5 rounded-[2.2rem] shadow-2xl border-8 border-amber-300 flex flex-col items-center justify-center z-20">
+                  <div class="w-40 h-40 sm:w-44 sm:h-44">
+                    ${renderPictureCardHTML(target)}
+                  </div>
+                  <div class="mt-2 bg-amber-400 text-amber-950 font-black px-4 py-1 rounded-full text-lg sm:text-xl shadow-sm flex items-center gap-1.5">
+                    <span>🔊</span><span>${target.symbol}，${target.word}${target.symbol}</span>
+                  </div>
+                </div>
+
+                <!-- 下半部裂開蛋殼：向下掉落並完全淡出，不擋住卡片 -->
+                <svg viewBox="0 0 220 110" class="egg-bottom-drop w-52 sm:w-60 absolute -bottom-6 z-10 pointer-events-none drop-shadow-md">
+                  <path d="M18,16 L62,2 L92,24 L122,2 L154,24 L202,14 C198,72 162,102 110,102 C58,102 22,72 18,16 Z"
+                        fill="#E9D5FF" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            `}
+          </div>
+
+          <!-- 孵化前顯示溫柔引導文字；孵化後顯示超大「下一顆魔法蛋」按鈕 -->
+          ${!gameState.eggHatched ? `
+            <div class="text-sm sm:text-base font-black text-purple-700/90 bg-white/80 px-5 py-2 rounded-full border-2 border-purple-200 shadow-sm">
+              👆 手指按在蛋上不放，蛋殼就會裂開喔！
+            </div>
+          ` : `
+            <button id="magic-next-btn" type="button"
+                    class="game-interactive candy-btn w-full max-w-sm py-5 px-8 rounded-3xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-black text-2xl sm:text-3xl border-4 border-b-8 border-teal-700 shadow-xl">
+              <div class="dwell-fill"></div>
+              <span class="relative z-10">🥚 下一顆魔法蛋 ➡️</span>
+            </button>
+          `}
+        </div>
+      `;
+
+      if (!gameState.eggHatched) {
+        const eggZone = document.getElementById('magic-egg-interactive');
+        const eggBody = document.getElementById('magic-egg-body');
+        const ring = document.getElementById('egg-progress-ring');
+        const crack1 = document.getElementById('egg-crack-1');
+        const crack2 = document.getElementById('egg-crack-2');
+        const circumference = 791.7;
+
+        let animFrame = null;
+        let startTime = null;
+        let crackedStage1 = false;
+        let crackedStage2 = false;
+
+        const resetEgg = () => {
+          if (animFrame) cancelAnimationFrame(animFrame);
+          animFrame = null;
+          startTime = null;
+          crackedStage1 = false;
+          crackedStage2 = false;
+          if (eggBody) eggBody.classList.remove('egg-shaking');
+          if (ring) ring.style.strokeDashoffset = circumference;
+          if (crack1) crack1.style.opacity = '0';
+          if (crack2) crack2.style.opacity = '0';
+        };
+
+        const onEggDown = (e) => {
+          if (e.button && e.button !== 0) return;
+          if (gameState.isTransitioning) return;
+          e.preventDefault();
+          getAudioCtx();
+
+          if (eggBody) eggBody.classList.add('egg-shaking');
+          startTime = performance.now();
+          crackedStage1 = false;
+          crackedStage2 = false;
+
+          const step = (now) => {
+            if (!startTime) return;
+            const elapsed = now - startTime;
+            const p = Math.min(elapsed / gameState.eggHoldMs, 1);
+
+            if (ring) ring.style.strokeDashoffset = circumference * (1 - p);
+
+            if (p >= 0.3 && !crackedStage1) {
+              crackedStage1 = true;
+              if (crack1) crack1.style.opacity = '1';
+              playSFX('crack');
+            }
+            if (p >= 0.65 && !crackedStage2) {
+              crackedStage2 = true;
+              if (crack2) crack2.style.opacity = '1';
+              playSFX('crack');
+            }
+
+            if (p >= 1) {
+              resetEgg();
+              gameState.eggHatched = true;
+              playSFX('pop');
+              setTimeout(() => playSFX('chime'), 90);
+              speakText(`好棒喔！${target.speech}！`);
+              const r = eggZone.getBoundingClientRect();
+              spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 65, 'magic');
+              renderCurrentScreen();
+            } else {
+              animFrame = requestAnimationFrame(step);
+            }
+          };
+          animFrame = requestAnimationFrame(step);
+        };
+
+        eggZone.addEventListener('pointerdown', onEggDown);
+        eggZone.addEventListener('pointerup', resetEgg);
+        eggZone.addEventListener('pointerleave', resetEgg);
+        eggZone.addEventListener('pointercancel', resetEgg);
+      } else {
+        bindGameButton(document.getElementById('magic-next-btn'), () => {
+          gameState.isTransitioning = true;
+          awardStarAndContinue(350);
+        });
+      }
+    }
+
+    /**
+     * 模式 3：🫧 夢幻泡泡派對（動態視覺追視＋寶箱收集）
+     */
+    function renderBubbleMode(stage) {
+      const target = gameState.currentTarget;
+      const isVoiceOnly = gameState.hintMode === 'voice';
+      const bobClasses = ['bubble-a', 'bubble-b', 'bubble-c'];
+
+      stage.innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-between py-1">
+          
+          <!-- 上方可愛木牌題目提示 -->
+          <button onclick="speakText('請戳破，${target.speech}')"
+                  class="candy-btn bg-amber-100/95 px-5 py-2.5 rounded-3xl shadow-lg border-4 border-amber-400 flex items-center gap-4 hover:scale-105">
+            ${isVoiceOnly ? `
+              <div class="w-20 h-20 rounded-2xl bg-white border-2 border-amber-300 flex items-center justify-center text-4xl">🔊</div>
+            ` : `
+              <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0">
+                ${renderPictureCardHTML(target)}
+              </div>
+            `}
+            <div class="text-left">
+              <div class="text-xs font-black text-amber-700">🫧 泡泡任務（點我重聽）</div>
+              <div class="text-xl sm:text-2xl font-black text-slate-800 mt-0.5">
+                戳破「<span class="text-rose-500">${isVoiceOnly ? '這個聲音' : target.word}</span>」的泡泡！
+              </div>
+            </div>
+          </button>
+
+          <!-- 中央漂浮彩虹大泡泡（左右大幅分開，避免重疊與誤觸） -->
+          <div class="w-full flex items-center ${gameState.currentOptions.length === 2 ? 'justify-between px-[5vw]' : 'justify-around px-2'} my-2">
+            ${gameState.currentOptions.map((opt, idx) => `
+              <button type="button" data-id="${opt.id}"
+                      class="game-interactive bubble-opt candy-btn soap-bubble ${bobClasses[idx % 3]} w-40 h-40 sm:w-56 sm:h-56 rounded-full border-4 border-white/90 flex items-center justify-center relative">
+                <div class="dwell-fill rounded-full"></div>
+                <!-- 泡泡反光亮點 -->
+                <div class="w-9 h-4 bg-white/85 rounded-full absolute top-6 left-9 -rotate-25 pointer-events-none z-10"></div>
+                <div class="w-3.5 h-3.5 bg-white/80 rounded-full absolute top-11 left-7 pointer-events-none z-10"></div>
+                <span class="zhuyin-font text-8xl sm:text-9xl z-10 drop-shadow-sm" style="color: ${opt.color};">${opt.symbol}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- 下方可愛收集寶箱 -->
+          <div class="flex items-center gap-3 bg-white/85 px-5 py-2 rounded-full border-2 border-amber-300 shadow-sm">
+            <span class="text-3xl">🧰</span>
+            <span class="font-black text-amber-900 text-sm sm:text-base">已經收集到 <span class="text-rose-500 text-xl mx-1">${gameState.chestCount}</span> 張魔法圖卡！</span>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll('.bubble-opt').forEach(btn => {
+        bindGameButton(btn, (selectedBtn) => {
+          const chosenId = selectedBtn.getAttribute('data-id');
+
+          if (chosenId === target.id) {
+            gameState.isTransitioning = true;
+            gameState.chestCount += 1;
+            playSFX('pop');
+            setTimeout(() => playSFX('chime'), 110);
+            speakText(`好棒喔！${target.speech}！`);
+
+            const r = selectedBtn.getBoundingClientRect();
+            spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 55, 'bubble');
+            selectedBtn.style.transform = 'scale(1.3)';
+            selectedBtn.style.opacity = '0';
+
+            awardStarAndContinue(1900);
+          } else {
+            playSFX('boing');
+            speakText(`再找找看喔！${target.speech}`);
+            selectedBtn.classList.add('wrong-wobble', 'wrong-dimmed');
+
+            const correctBtn = document.querySelector(`.bubble-opt[data-id="${target.id}"]`);
+            if (correctBtn) correctBtn.classList.add('hint-glow');
+
+            setTimeout(() => {
+              selectedBtn.classList.remove('wrong-wobble', 'wrong-dimmed');
+            }, 1500);
+          }
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 9. 老師設定面板（長按 1 秒保護機制 + 即時參數同步）
+     * ============================================================================
+     */
+    function bindTeacherGearButton() {
+      const btn = document.getElementById('teacher-gear-btn');
+      const ring = document.getElementById('gear-progress-ring');
+      const circumference = 150.8;
+      let frame = null;
+      let start = null;
+
+      const reset = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = null;
+        start = null;
+        if (ring) ring.style.strokeDashoffset = circumference;
+      };
+
+      const down = (e) => {
+        if (e.button && e.button !== 0) return;
+        start = performance.now();
+        const step = (now) => {
+          if (!start) return;
+          const p = Math.min((now - start) / 1000, 1);
+          if (ring) ring.style.strokeDashoffset = circumference * (1 - p);
+          if (p >= 1) {
+            reset();
+            openTeacherModal();
+          } else {
+            frame = requestAnimationFrame(step);
+          }
+        };
+        frame = requestAnimationFrame(step);
+      };
+
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('pointerup', reset);
+      btn.addEventListener('pointerleave', reset);
+      btn.addEventListener('pointercancel', reset);
+    }
+
+    function openTeacherModal() {
+      const modal = document.getElementById('teacher-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      syncTeacherModalUI();
+    }
+
+    function closeTeacherModal() {
+      if (gameState.activeIds.length < 2) {
+        document.getElementById('checklist-warning').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('checklist-warning').classList.add('hidden');
+      saveSettingsToStorage();
+      // 若目前星星數已超過新設定的題數，歸零重計
+      if (gameState.stars >= gameState.totalQuestions) {
+        gameState.stars = 0;
+      }
+      updateStarBars();
+      const modal = document.getElementById('teacher-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      updateStatusBadges();
+      nextQuestion();
+    }
+
+    function updateStatusBadges() {
+      const modeBadge = document.getElementById('mode-status-badge');
+      if (modeBadge) {
+        modeBadge.textContent = gameState.dwellMs === 0
+          ? `點選模式：直接輕點 (鎖定 ${(gameState.cooldownMs / 1000).toFixed(1)} 秒)`
+          : `點選模式：按住 ${(gameState.dwellMs / 1000).toFixed(1)} 秒集氣`;
+      }
+    }
+
+    function syncTeacherModalUI() {
+      const activeCls = 'bg-amber-400 border-amber-600 text-amber-950 font-black shadow-sm';
+      const idleCls = 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 font-bold';
+
+      // 1. 點擊方式
+      document.querySelectorAll('.setting-dwell-btn').forEach(btn => {
+        const v = Number(btn.getAttribute('data-dwell'));
+        btn.className = `setting-dwell-btn py-2.5 px-2 rounded-2xl border-2 text-sm transition-all ${v === gameState.dwellMs ? activeCls : idleCls}`;
+        btn.onclick = () => { gameState.dwellMs = v; saveSettingsToStorage(); syncTeacherModalUI(); };
+      });
+
+      // 2. 防連點冷卻時間
+      document.querySelectorAll('.setting-cooldown-btn').forEach(btn => {
+        const v = Number(btn.getAttribute('data-cooldown'));
+        btn.className = `setting-cooldown-btn py-2.5 px-2 rounded-2xl border-2 text-sm transition-all ${v === gameState.cooldownMs ? activeCls : idleCls}`;
+        btn.onclick = () => { gameState.cooldownMs = v; saveSettingsToStorage(); syncTeacherModalUI(); };
+      });
+
+      // 2.2 每回合練習題數
+      document.querySelectorAll('.setting-totalq-btn').forEach(btn => {
+        const v = Number(btn.getAttribute('data-totalq'));
+        btn.className = `setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 text-sm transition-all ${v === gameState.totalQuestions ? activeCls : idleCls}`;
+        btn.onclick = () => {
+          gameState.totalQuestions = v;
+          if (gameState.stars >= v) gameState.stars = 0;
+          updateStarBars();
+          saveSettingsToStorage();
+          syncTeacherModalUI();
+        };
+      });
+
+      // 2.5 魔法蛋長按裂開時間
+      document.querySelectorAll('.setting-egghold-btn').forEach(btn => {
+        const v = Number(btn.getAttribute('data-egghold'));
+        btn.className = `setting-egghold-btn py-2.5 px-2 rounded-2xl border-2 text-sm transition-all ${v === gameState.eggHoldMs ? activeCls : idleCls}`;
+        btn.onclick = () => { gameState.eggHoldMs = v; saveSettingsToStorage(); syncTeacherModalUI(); };
+      });
+
+      // 3. 提示模式
+      document.querySelectorAll('.setting-hint-btn').forEach(btn => {
+        const v = btn.getAttribute('data-hint');
+        btn.className = `setting-hint-btn py-2.5 px-2 rounded-2xl border-2 text-sm transition-all ${v === gameState.hintMode ? activeCls : idleCls}`;
+        btn.onclick = () => { gameState.hintMode = v; saveSettingsToStorage(); syncTeacherModalUI(); };
+      });
+
+      // 4. 選項數量
+      document.querySelectorAll('.setting-choice-btn').forEach(btn => {
+        const v = Number(btn.getAttribute('data-choices'));
+        btn.className = `setting-choice-btn py-2.5 px-2 rounded-2xl border-2 text-sm transition-all ${v === gameState.choiceCount ? activeCls : idleCls}`;
+        btn.onclick = () => { gameState.choiceCount = v; saveSettingsToStorage(); syncTeacherModalUI(); };
+      });
+
+      // 5. 語速快速按鈕與滑桿
+      const slider = document.getElementById('speech-rate-slider');
+      const rateLabel = document.getElementById('speech-rate-label');
+      slider.value = gameState.speechRate;
+      rateLabel.textContent = `${gameState.speechRate.toFixed(2)}x`;
+      slider.oninput = (e) => {
+        gameState.speechRate = Number(e.target.value);
+        rateLabel.textContent = `${gameState.speechRate.toFixed(2)}x`;
+        saveSettingsToStorage();
+        syncTeacherModalUI();
+      };
+      document.querySelectorAll('.setting-rate-btn').forEach(btn => {
+        const v = Number(btn.getAttribute('data-rate'));
+        const isMatch = Math.abs(v - gameState.speechRate) < 0.03;
+        btn.className = `setting-rate-btn py-2 px-2 rounded-xl border-2 text-xs sm:text-sm transition-all ${isMatch ? activeCls : idleCls}`;
+        btn.onclick = () => {
+          gameState.speechRate = v;
+          saveSettingsToStorage();
+          syncTeacherModalUI();
+        };
+      });
+
+      // 7. 全部注音勾選清單（內建＋自訂）
+      const allData = getAllPhoneticData();
+      const countLabel = document.getElementById('checklist-count-label');
+      if (countLabel) {
+        countLabel.textContent = `7. 今日練習注音（共 ${allData.length} 個，至少勾選 2 個）：`;
+      }
+
+      const listEl = document.getElementById('symbol-checklist');
+      listEl.innerHTML = allData.map(item => {
+        const checked = gameState.activeIds.includes(item.id);
+        return `
+          <div onclick="toggleSymbol('${item.id}')"
+               class="relative cursor-pointer p-2 rounded-2xl border-2 flex flex-col items-center transition-all ${checked ? 'bg-emerald-50 border-emerald-500 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-50'}">
+            ${item.isCustom ? `
+              <button type="button" onclick="deleteCustomSymbol(event, '${item.id}')"
+                      title="刪除此自訂注音"
+                      class="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-black shadow flex items-center justify-center z-10">
+                🗑️
+              </button>
+            ` : ''}
+            <div class="w-14 h-14 mb-1">${renderPictureCardHTML(item)}</div>
+            <div class="font-black text-base" style="color:${item.color || '#E11D48'}">${item.symbol} ${item.word}</div>
+            <div class="text-[11px] font-bold ${checked ? 'text-emerald-700' : 'text-slate-400'}">${checked ? '✅ 練習中' : '⬜ 暫停'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /** 即時預覽新增注音的語音唸法 */
+    function updateCustomSpeechPreview() {
+      const sym = (document.getElementById('custom-symbol-input').value || '').trim();
+      const word = (document.getElementById('custom-word-input').value || '').trim();
+      const previewEl = document.getElementById('custom-speech-preview');
+      if (sym && word) {
+        previewEl.textContent = `語音將唸出：${sym}，${word}${sym}`;
+      } else {
+        previewEl.textContent = '語音將唸出：請輸入注音與詞彙';
+      }
+    }
+
+    /** 試聽新增注音語音 */
+    function previewCustomSpeech() {
+      const sym = (document.getElementById('custom-symbol-input').value || '').trim();
+      const word = (document.getElementById('custom-word-input').value || '').trim();
+      if (!sym || !word) {
+        showCustomAddMsg('請先輸入「注音符號」與「聯想詞彙」再試聽喔！', true);
+        return;
+      }
+      speakText(`${sym}，${word}${sym}`);
+    }
+
+    /** 處理圖片上傳並使用 Canvas 壓縮至最大 300px 存入 Base64 */
+    function handleCustomImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 300;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          pendingCustomImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+          const previewImg = document.getElementById('custom-image-preview');
+          previewImg.src = pendingCustomImageBase64;
+          previewImg.classList.remove('hidden');
+          document.getElementById('custom-file-label').textContent = `✅ 已選取並壓縮：${file.name}`;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showCustomAddMsg(text, isError = false) {
+      const msgEl = document.getElementById('custom-add-msg');
+      msgEl.textContent = text;
+      msgEl.className = `text-xs font-black ${isError ? 'text-rose-600' : 'text-emerald-700'}`;
+      msgEl.classList.remove('hidden');
+    }
+
+    /** 新增自訂注音並存入 localStorage */
+    function addCustomSymbol() {
+      const symInput = document.getElementById('custom-symbol-input');
+      const wordInput = document.getElementById('custom-word-input');
+      const emojiInput = document.getElementById('custom-emoji-input');
+      const fileInput = document.getElementById('custom-image-input');
+      const previewImg = document.getElementById('custom-image-preview');
+
+      const symbol = (symInput.value || '').trim();
+      const word = (wordInput.value || '').trim();
+      const emoji = (emojiInput.value || '').trim() || '✨';
+
+      if (!symbol || !word) {
+        showCustomAddMsg('⚠️ 請填寫「注音符號」與「聯想詞彙」！', true);
+        return;
+      }
+
+      const palette = [
+        { color: '#E11D48', pastelBg: '#FFF1F2', borderCol: '#FDA4AF' },
+        { color: '#0284C7', pastelBg: '#F0F9FF', borderCol: '#7DD3FC' },
+        { color: '#7C3AED', pastelBg: '#F5F3FF', borderCol: '#C4B5FD' },
+        { color: '#059669', pastelBg: '#ECFDF5', borderCol: '#6EE7B7' },
+        { color: '#D97706', pastelBg: '#FFFBEB', borderCol: '#FCD34D' }
+      ];
+      const theme = palette[customSymbols.length % palette.length];
+
+      const newItem = {
+        id: 'custom_' + Date.now(),
+        symbol,
+        word,
+        speech: `${symbol}，${word}${symbol}`,
+        emoji,
+        customImage: pendingCustomImageBase64 || '',
+        isCustom: true,
+        color: theme.color,
+        pastelBg: theme.pastelBg,
+        borderCol: theme.borderCol
+      };
+
+      customSymbols.push(newItem);
+      gameState.activeIds.push(newItem.id);
+      saveSettingsToStorage();
+
+      // 清空表單
+      symInput.value = '';
+      wordInput.value = '';
+      emojiInput.value = '';
+      fileInput.value = '';
+      pendingCustomImageBase64 = '';
+      previewImg.src = '';
+      previewImg.classList.add('hidden');
+      document.getElementById('custom-file-label').textContent = '📷 上傳圖卡照片（選填，自動壓縮）';
+      updateCustomSpeechPreview();
+
+      showCustomAddMsg(`🎉 已成功新增「${newItem.symbol}，${newItem.word}${newItem.symbol}」並加入今日練習！`, false);
+      syncTeacherModalUI();
+    }
+
+    /** 刪除自訂注音 */
+    function deleteCustomSymbol(event, id) {
+      event.stopPropagation();
+      customSymbols = customSymbols.filter(item => item.id !== id);
+      gameState.activeIds = gameState.activeIds.filter(activeId => activeId !== id);
+
+      // 若刪除後少於 2 個啟用注音，自動補回內建前 2 個
+      if (gameState.activeIds.length < 2) {
+        const fallbackIds = BUILTIN_PHONETIC_DATA.slice(0, 2).map(d => d.id);
+        fallbackIds.forEach(fid => {
+          if (!gameState.activeIds.includes(fid)) gameState.activeIds.push(fid);
+        });
+      }
+      saveSettingsToStorage();
+      syncTeacherModalUI();
+    }
+
+    function toggleSymbol(id) {
+      const idx = gameState.activeIds.indexOf(id);
+      if (idx > -1) gameState.activeIds.splice(idx, 1);
+      else gameState.activeIds.push(id);
+      if (gameState.activeIds.length >= 2) {
+        document.getElementById('checklist-warning').classList.add('hidden');
+      }
+      saveSettingsToStorage();
+      syncTeacherModalUI();
+    }
+
+    function selectPresetSymbols(preset) {
+      const all = getAllPhoneticData();
+      gameState.activeIds = preset === 'all'
+        ? all.map(d => d.id)
+        : all.slice(0, 4).map(d => d.id);
+      saveSettingsToStorage();
+      document.getElementById('checklist-warning').classList.add('hidden');
+      syncTeacherModalUI();
+    }
+
+    /**
+     * ============================================================================
+     * 10. 網頁初始化啟動
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSettingsFromStorage();
+
+      // 解鎖 iPad Safari 語音自動播放權限
+      const unlockSpeech = () => {
+        if ('speechSynthesis' in window) {
+          const silent = new SpeechSynthesisUtterance('');
+          silent.volume = 0;
+          window.speechSynthesis.speak(silent);
+        }
+        document.removeEventListener('pointerdown', unlockSpeech);
+      };
+      document.addEventListener('pointerdown', unlockSpeech, { once: true });
+
+      bindTeacherGearButton();
+      updateStarBars();
+      updateStatusBadges();
+
+      // 預設啟動「餵食小怪獸」模式
+      switchMode('monster');
+    });
+  </script>
+</body>
+</html>
