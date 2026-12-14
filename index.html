@@ -554,6 +554,89 @@
     .animate-play .fe-steam-2 { animation: steamRise 1.2s 0.55s ease-in-out infinite; }
     .animate-play .fe-steam-3 { animation: steamRise 1.2s 0.75s ease-in-out infinite; }
 
+    /* 12. ㄗ 猴子ㄗㄗ叫：小猴子拿著香蕉跳來跳去，周圍彈出大小 ㄗ 叫聲 */
+    @keyframes ziMonkeyJump {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      18% { transform: translate(-14px, -24px) rotate(-8deg); }
+      36% { transform: translate(-6px, 2px) rotate(0deg) scale(1.04, 0.94); }
+      56% { transform: translate(14px, -26px) rotate(8deg); }
+      74% { transform: translate(4px, 2px) rotate(0deg) scale(1.04, 0.94); }
+      88% { transform: translate(0px, -12px) rotate(-4deg); }
+    }
+    @keyframes ziTailSwing {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes ziSymbolPop {
+      0%, 15% { transform: scale(0.2); opacity: 0; }
+      35% { transform: scale(1.22) rotate(-6deg); opacity: 1; }
+      55% { transform: scale(0.95) rotate(4deg); opacity: 1; }
+      75% { transform: scale(1.1) rotate(-3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-play .zi-monkey { transform-origin: center bottom; animation: ziMonkeyJump 1.6s ease-in-out infinite; }
+    .animate-play .zi-tail { transform-box: view-box; transform-origin: 48px 158px; animation: ziTailSwing 0.5s ease-in-out infinite; }
+    .animate-play .zi-s1 { transform-origin: center; animation: ziSymbolPop 1.4s 0.1s ease-out both; }
+    .animate-play .zi-s2 { transform-origin: center; animation: ziSymbolPop 1.4s 0.45s ease-out both; }
+    .animate-play .zi-s3 { transform-origin: center; animation: ziSymbolPop 1.4s 0.8s ease-out both; }
+
+    /* 13. ㄎ 卡車ㄎ：卡車從左邊開進來，輪子滾動、排氣管冒白煙、藍色 ㄎ 車頭發光 */
+    @keyframes keTruckDriveIn {
+      0% { transform: translateX(-185px); opacity: 0.4; }
+      62% { transform: translateX(8px) rotate(1.5deg); opacity: 1; }
+      76% { transform: translateX(-4px) rotate(-1deg); }
+      88% { transform: translateX(2px) rotate(0.5deg); }
+      100% { transform: translateX(0px) rotate(0deg); opacity: 1; }
+    }
+    @keyframes keWheelSpin {
+      0% { transform: rotate(0deg); }
+      70% { transform: rotate(540deg); }
+      100% { transform: rotate(560deg); }
+    }
+    @keyframes keExhaustPuff {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+      25% { opacity: 0.85; }
+      100% { transform: translate(-28px, -14px) scale(1.4); opacity: 0; }
+    }
+    .animate-play .ke-truck { transform-origin: center bottom; animation: keTruckDriveIn 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-play .ke-wheel { transform-origin: center; animation: keWheelSpin 1.45s ease-out forwards; }
+    .animate-play .ke-puff-1 { transform-origin: center; animation: keExhaustPuff 0.75s 0.2s ease-out 3; }
+    /* 14. ㄑ 油漆ㄑ：先出現底部油漆桶與油漆刷 -> 畫筆沾漆飛上來塗出三色 ㄑ -> 畫筆移開淡出、油漆桶淡化，完全不擋住注音 ㄑ */
+    @keyframes qiBucketBounce {
+      0% { transform: scale(1, 1); opacity: 1; }
+      10% { transform: scale(1.08, 0.92); opacity: 1; }
+      20% { transform: scale(0.96, 1.05); opacity: 1; }
+      30%, 74% { transform: scale(1, 1); opacity: 0.95; }
+      92%, 100% { transform: scale(0.92, 0.92); opacity: 0.25; }
+    }
+    @keyframes qiPaintReveal {
+      0%, 28% { stroke-dashoffset: 260; opacity: 0; }
+      30% { stroke-dashoffset: 260; opacity: 1; }
+      74%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+    @keyframes qiBrushPaint {
+      0%   { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+      12%  { transform: translate(-18px, 4px) rotate(-14deg); opacity: 1; }
+      22%  { transform: translate(0px, -6px) rotate(6deg); opacity: 1; }
+      30%  { transform: translate(52px, -162px) rotate(-25deg); opacity: 1; }
+      52%  { transform: translate(-58px, -108px) rotate(-18deg); opacity: 1; }
+      74%  { transform: translate(52px, -54px) rotate(-32deg); opacity: 1; }
+      86%  { transform: translate(84px, -14px) rotate(-8deg); opacity: 0.35; }
+      100% { transform: translate(102px, 12px) rotate(0deg); opacity: 0; }
+    }
+    .animate-play .qi-buckets { transform-origin: center bottom; animation: qiBucketBounce 2.6s ease-in-out forwards; }
+    .animate-play .qi-stroke { stroke-dasharray: 260; stroke-dashoffset: 260; animation: qiPaintReveal 2.6s ease-in-out forwards; }
+    .animate-play .qi-brush { transform-origin: center; animation: qiBrushPaint 2.6s ease-in-out forwards; }
+    .animate-play .qi-sparkle { transform-origin: center; opacity: 0; animation: sparkleFlash 0.85s 2.0s ease-in-out 2; }
+
+    /* ㄑ 塗完後加強鮮紅粗體顯現 */
+    @keyframes qiRedHighlight {
+      0%, 70% { opacity: 0; transform: scale(0.95); }
+      85% { opacity: 1; transform: scale(1.06); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-play .qi-red-bold { transform-origin: center; animation: qiRedHighlight 2.6s ease-out forwards; }
+
     /* 自訂注音萬用動畫模板 */
     @keyframes customBounce {
       0%, 100% { transform: translateY(0) scale(1, 1); }
@@ -648,7 +731,7 @@
   </div>
 
   <!-- 主要遊戲舞台 -->
-  <main id="game-stage" class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-3 py-2 sm:px-8 sm:py-3 flex flex-col items-center justify-center overflow-hidden"></main>
+  <main id="game-stage" class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-2 py-2 sm:px-6 sm:py-3 flex flex-col items-center justify-center overflow-hidden"></main>
 
   <!-- 底部溫馨狀態列 -->
   <footer class="relative z-20 w-full px-4 py-1.5 text-center text-xs sm:text-sm font-bold text-emerald-900/80 flex items-center justify-between gap-2">
@@ -751,14 +834,23 @@
           </div>
         </div>
 
-        <!-- 1. 每回合題數 -->
-        <div>
-          <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">⭐ 每回合題數（集滿即開啟慶祝派對）：</label>
-          <div class="grid grid-cols-4 gap-2">
-            <button data-totalq="3" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">3 題</button>
-            <button data-totalq="5" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">5 題 (預設)</button>
-            <button data-totalq="8" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">8 題</button>
-            <button data-totalq="10" class="setting-totalq-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">10 題</button>
+        <!-- 1. 每回合題數與選項數量 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">⭐ 每回合題數：</label>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button data-totalq="3" class="setting-totalq-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">3 題</button>
+              <button data-totalq="5" class="setting-totalq-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">5 題</button>
+              <button data-totalq="8" class="setting-totalq-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">8 題</button>
+              <button data-totalq="10" class="setting-totalq-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">10 題</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">🔢 選項數量（小怪獸 / 泡泡）：</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button data-optcount="2" class="setting-optcount-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">二選一 (預設)</button>
+              <button data-optcount="3" class="setting-optcount-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">三選一 (進階)</button>
+            </div>
           </div>
         </div>
 
@@ -773,22 +865,22 @@
           </div>
         </div>
 
-        <!-- 3. 魔法蛋長按時間 & 語音速度 -->
+        <!-- 3. 魔法蛋長按時間與語速設定 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">🥚 魔法蛋長按時間：</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button data-egghold="500" class="setting-egghold-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">0.5秒</button>
-              <button data-egghold="800" class="setting-egghold-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">0.8秒</button>
-              <button data-egghold="1200" class="setting-egghold-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">1.2秒</button>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button data-egghold="500" class="setting-egghold-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">0.5秒</button>
+              <button data-egghold="800" class="setting-egghold-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">0.8秒</button>
+              <button data-egghold="1200" class="setting-egghold-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">1.2秒</button>
             </div>
           </div>
           <div>
-            <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">🔊 語音速度：</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button data-rate="0.7" class="setting-rate-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">慢 (0.7)</button>
-              <button data-rate="0.85" class="setting-rate-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">適中 (0.85)</button>
-              <button data-rate="1" class="setting-rate-btn py-2.5 px-2 rounded-2xl border-2 font-bold text-sm">正常 (1.0)</button>
+            <label class="block text-sm sm:text-base font-black text-slate-800 mb-2">🗣️ 語音朗讀速度：</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button data-rate="0.7" class="setting-rate-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">慢速</button>
+              <button data-rate="0.85" class="setting-rate-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">標準</button>
+              <button data-rate="1" class="setting-rate-btn py-2.5 px-1 rounded-2xl border-2 font-bold text-sm">輕快</button>
             </div>
           </div>
         </div>
@@ -859,6 +951,7 @@
             <label id="checklist-count-label" class="text-sm sm:text-base font-black text-slate-800">📚 今日練習注音（至少勾選 2 個）：</label>
             <div class="flex flex-wrap gap-1.5">
               <button onclick="selectPresetSymbols('all')" class="text-xs font-black px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200">全選</button>
+              <button onclick="selectPresetSymbols('new3')" class="text-xs font-black px-2.5 py-1 rounded-xl bg-rose-100 text-rose-900 hover:bg-rose-200">新卡(ㄗㄎㄑ)</button>
               <button onclick="selectPresetSymbols('fixed5')" class="text-xs font-black px-2.5 py-1 rounded-xl bg-purple-100 text-purple-900 hover:bg-purple-200">動畫修正組(ㄅㄉㄨㄏㄈ)</button>
               <button onclick="selectPresetSymbols('new2')" class="text-xs font-black px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 hover:bg-sky-200">只練 ㄏ ㄈ</button>
             </div>
@@ -925,7 +1018,10 @@
       { id: 'wu', symbol: 'ㄨ', word: '烏龜', speech: 'ㄨ，烏龜ㄨ', color: '#0D9488', imgFile: '5.png', crop: 'left' },
       { id: 'ao', symbol: 'ㄠ', word: '祈禱', speech: 'ㄠ，祈禱ㄠ', color: '#E11D48', imgFile: '5.png', crop: 'right' },
       { id: 'he', symbol: 'ㄏ', word: '喝水', speech: 'ㄏ，喝水ㄏ', color: '#0284C7', imgFile: '6.png', crop: 'full' },
-      { id: 'fe', symbol: 'ㄈ', word: '吃飯', speech: 'ㄈ，吃飯ㄈ', color: '#DC2626', imgFile: '7.png', crop: 'full' }
+      { id: 'fe', symbol: 'ㄈ', word: '吃飯', speech: 'ㄈ，吃飯ㄈ', color: '#DC2626', imgFile: '7.png', crop: 'full' },
+      { id: 'zi', symbol: 'ㄗ', word: '猴子', displayLabel: 'ㄗ，猴子ㄗㄗ叫', speech: 'ㄗ，猴子ㄗㄗ叫，ㄗ，ㄗ，ㄗ', color: '#B45309', imgFile: '8.png', crop: 'full' },
+      { id: 'ke', symbol: 'ㄎ', word: '卡車', speech: 'ㄎ，卡車ㄎ', color: '#2563EB', imgFile: '9.png', crop: 'full' },
+      { id: 'qi', symbol: 'ㄑ', word: '油漆', speech: 'ㄑ，油漆ㄑ', color: '#EA580C', imgFile: '10.png', crop: 'full' }
     ];
 
     let customSymbols = [];
@@ -937,6 +1033,11 @@
       return [...BUILTIN_PHONETIC_DATA, ...customSymbols];
     }
 
+    function getItemLabel(item) {
+      if (!item) return '';
+      return item.displayLabel || `${item.symbol}，${item.word}${item.symbol}`;
+    }
+
     /**
      * ============================================================================
      * 2. 11 個專屬圖像記憶 SVG 向量繪本圖產生器（含 .animate-play 連動動畫）
@@ -946,39 +1047,39 @@
       const cls = `svg-card w-full h-full ${animated ? 'animate-play' : ''}`;
 
       switch (id) {
-        case 'bo': // ㄅ 包子（蒸籠冒熱氣 -> 蓋子彈飛 -> 包子跳出與 ㄅ 共同呈現）
+        case 'bo': // ㄅ 包子（一開始在竹蒸籠裡 -> 蓋子彈飛 -> 包子跳出與大紅 ㄅ 共同呈現）
           return `
             <svg viewBox="0 0 240 240" class="${cls}">
               <rect width="240" height="240" rx="30" fill="#FFFFFF"/>
-              <!-- 底部竹編蒸籠（僅在動畫或背景溫馨呈現） -->
+              <!-- 底部竹編蒸籠（一開始完整顯示，包子跳出後稍微淡化退居背景） -->
               ${animated ? `
                 <g class="bo-steamer">
-                  <rect x="48" y="176" width="144" height="38" rx="10" fill="#FDE68A" stroke="#B45309" stroke-width="4.5"/>
-                  <line x1="48" y1="194" x2="192" y2="194" stroke="#D97706" stroke-width="3"/>
-                  <line x1="84" y1="176" x2="84" y2="214" stroke="#D97706" stroke-width="2.5" opacity="0.6"/>
-                  <line x1="120" y1="176" x2="120" y2="214" stroke="#D97706" stroke-width="2.5" opacity="0.6"/>
-                  <line x1="156" y1="176" x2="156" y2="214" stroke="#D97706" stroke-width="2.5" opacity="0.6"/>
+                  <rect x="44" y="164" width="152" height="44" rx="10" fill="#FDE68A" stroke="#B45309" stroke-width="4.5"/>
+                  <line x1="44" y1="180" x2="196" y2="180" stroke="#D97706" stroke-width="3.5"/>
+                  <line x1="44" y1="194" x2="196" y2="194" stroke="#D97706" stroke-width="3.5"/>
+                  <ellipse cx="120" cy="164" rx="76" ry="12" fill="#FEF3C7" stroke="#B45309" stroke-width="4"/>
                 </g>
               ` : ''}
-              <!-- 粗紅 ㄅ 筆畫 -->
-              <path class="bo-stroke" d="M74,34 L48,96 C46,102 52,108 60,105 L162,84 C172,82 178,90 175,100 L156,180 C151,196 134,206 114,202 L92,190"
+              <!-- 粗紅標準大 ㄅ -->
+              <path class="bo-stroke" d="M88,36 L48,100 L166,80 C176,78 182,86 180,98 L162,190 C158,208 140,214 114,196"
                     fill="none" stroke="#EF4444" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
-              <!-- 3 條彩色捲捲熱氣 -->
-              <path class="bo-steam-1" d="M88,116 Q78,102 88,88 Q98,74 88,60" fill="none" stroke="#A855F7" stroke-width="4.5" stroke-linecap="round"/>
-              <path class="bo-steam-2" d="M110,116 Q100,102 110,88 Q120,74 110,60" fill="none" stroke="#06B6D4" stroke-width="4.5" stroke-linecap="round"/>
-              <path class="bo-steam-3" d="M132,116 Q122,102 132,88 Q142,74 132,60" fill="none" stroke="#3B82F6" stroke-width="4.5" stroke-linecap="round"/>
-              <!-- 白白胖胖黃白色大包子 -->
+              <!-- 3 條彩色熱氣 -->
+              <path class="bo-steam-1" d="M90,124 Q82,112 90,100 Q98,88 90,78" fill="none" stroke="#A855F7" stroke-width="4.5" stroke-linecap="round"/>
+              <path class="bo-steam-2" d="M112,122 Q104,110 112,98 Q120,86 112,76" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-linecap="round"/>
+              <path class="bo-steam-3" d="M134,124 Q126,112 134,100 Q142,88 134,78" fill="none" stroke="#6366F1" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- 熱騰騰的黃色大包子 -->
               <g class="bo-bun">
-                <ellipse cx="110" cy="154" rx="52" ry="34" fill="#FEF9C3" stroke="#EAB308" stroke-width="4.5"/>
-                <path d="M90,136 Q110,118 130,136" fill="none" stroke="#CA8A04" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="110" cy="129" r="5" fill="#EAB308"/>
-                <path d="M76,154 Q110,168 144,154" fill="none" stroke="#FDE047" stroke-width="3.5" opacity="0.8"/>
+                <ellipse cx="112" cy="158" rx="46" ry="30" fill="#FEF9C3" stroke="#EAB308" stroke-width="4.5"/>
+                <path d="M94,142 Q112,130 130,142" fill="none" stroke="#EAB308" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="96" cy="146" r="3.5" fill="#F59E0B"/>
+                <circle cx="112" cy="142" r="3.5" fill="#F59E0B"/>
+                <circle cx="128" cy="146" r="3.5" fill="#F59E0B"/>
               </g>
-              <!-- 蒸籠蓋（一開始蓋著，接著彈飛） -->
+              <!-- 蒸籠蓋子（開場覆蓋於蒸籠上，隨後彈飛消失） -->
               ${animated ? `
                 <g class="bo-lid">
-                  <path d="M44,176 C44,132 196,132 196,176 Z" fill="#FCD34D" stroke="#B45309" stroke-width="4.5" stroke-linejoin="round"/>
-                  <ellipse cx="120" cy="138" rx="16" ry="8" fill="#D97706" stroke="#92400E" stroke-width="3.5"/>
+                  <path d="M40,162 C44,116 196,116 200,162 Z" fill="#FCD34D" stroke="#B45309" stroke-width="4.5" stroke-linejoin="round"/>
+                  <ellipse cx="120" cy="124" rx="18" ry="8" fill="#D97706" stroke="#78350F" stroke-width="3.5"/>
                 </g>
               ` : ''}
             </svg>`;
@@ -1342,6 +1443,141 @@
                 </g>
               ` : ''}
             </svg>`;
+
+        case 'zi': // ㄗ 猴子ㄗㄗ叫（小猴子抱著香蕉跳來跳去，旁邊彈出標準注音 ㄗ 叫聲）
+          return `
+            <svg viewBox="0 0 240 240" class="${cls}">
+              <rect width="240" height="240" rx="30" fill="#FFFFFF"/>
+              <!-- 地面小陰影 -->
+              <ellipse cx="78" cy="198" rx="40" ry="9" fill="#FEF3C7"/>
+              <!-- 跳來跳去的可愛小猴子 -->
+              <g class="zi-monkey">
+                <!-- 捲捲長尾巴 -->
+                <path class="zi-tail" d="M46,158 C18,154 14,120 34,114 C46,110 48,124 38,128"
+                      fill="none" stroke="#B45309" stroke-width="8" stroke-linecap="round"/>
+                <!-- 猴子身體與淺色肚皮 -->
+                <ellipse cx="76" cy="148" rx="32" ry="34" fill="#B45309" stroke="#78350F" stroke-width="3.5"/>
+                <ellipse cx="76" cy="152" rx="19" ry="22" fill="#FDE68A"/>
+                <!-- 雙腳 -->
+                <ellipse cx="56" cy="180" rx="13" ry="9" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+                <ellipse cx="96" cy="180" rx="13" ry="9" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+                <!-- 左手舉高開心揮舞 -->
+                <path d="M48,136 Q32,122 36,106" fill="none" stroke="#B45309" stroke-width="11" stroke-linecap="round"/>
+                <!-- 右手拿著黃色彎香蕉 -->
+                <path d="M102,138 Q116,144 114,158" fill="none" stroke="#B45309" stroke-width="11" stroke-linecap="round"/>
+                <path d="M104,142 Q122,158 112,174 Q128,162 122,138 Z" fill="#FACC15" stroke="#CA8A04" stroke-width="3" stroke-linejoin="round"/>
+                <!-- 大圓耳朵 -->
+                <circle cx="42" cy="86" r="13" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+                <circle cx="42" cy="86" r="7" fill="#FDE68A"/>
+                <circle cx="110" cy="86" r="13" fill="#B45309" stroke="#78350F" stroke-width="3"/>
+                <circle cx="110" cy="86" r="7" fill="#FDE68A"/>
+                <!-- 圓圓猴臉 -->
+                <circle cx="76" cy="90" r="32" fill="#B45309" stroke="#78350F" stroke-width="3.5"/>
+                <ellipse cx="66" cy="84" rx="14" ry="13" fill="#FDE68A"/>
+                <ellipse cx="86" cy="84" rx="14" ry="13" fill="#FDE68A"/>
+                <ellipse cx="76" cy="100" rx="22" ry="15" fill="#FDE68A"/>
+                <!-- 亮晶晶大眼睛與開心張嘴ㄗㄗ叫 -->
+                <circle cx="65" cy="83" r="6.5" fill="#FFFFFF" stroke="#451A03" stroke-width="2"/>
+                <circle cx="66" cy="83" r="3.2" fill="#0F172A"/>
+                <circle cx="87" cy="83" r="6.5" fill="#FFFFFF" stroke="#451A03" stroke-width="2"/>
+                <circle cx="88" cy="83" r="3.2" fill="#0F172A"/>
+                <circle cx="72" cy="95" r="1.8" fill="#78350F"/>
+                <circle cx="80" cy="95" r="1.8" fill="#78350F"/>
+                <ellipse cx="76" cy="105" rx="7" ry="5.5" fill="#FB7185" stroke="#9F1239" stroke-width="2.5"/>
+              </g>
+              <!-- 周圍彈出的標準注音 ㄗ（一大兩小，忠實還原原圖卡） -->
+              <g class="zi-s1">
+                <text x="168" y="138" text-anchor="middle" class="zhuyin-font" font-size="86" fill="#DC2626" stroke="#FFFFFF" stroke-width="6" paint-order="stroke">ㄗ</text>
+              </g>
+              <g class="zi-s2">
+                <text x="192" y="198" text-anchor="middle" class="zhuyin-font" font-size="48" fill="#EA580C" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">ㄗ</text>
+              </g>
+              <g class="zi-s3">
+                <text x="150" y="64" text-anchor="middle" class="zhuyin-font" font-size="44" fill="#D97706" stroke="#FFFFFF" stroke-width="4" paint-order="stroke">ㄗ</text>
+              </g>
+            </svg>`;
+
+        case 'ke': // ㄎ 卡車ㄎ（卡車從左邊開過來，右側車頭是超大、方正粗體的藍色標準 ㄎ！）
+          return `
+            <svg viewBox="0 0 240 240" class="${cls}">
+              <rect width="240" height="240" rx="30" fill="#FFFFFF"/>
+              <!-- 地面公路虛線 -->
+              <line x1="14" y1="192" x2="226" y2="192" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+              <line x1="26" y1="206" x2="214" y2="206" stroke="#E2E8F0" stroke-width="4" stroke-dasharray="16 14" stroke-linecap="round"/>
+              <!-- 整台卡車開進來 -->
+              <g class="ke-truck">
+                <!-- 排氣管白煙 -->
+                ${animated ? `
+                  <circle class="ke-puff-1" cx="14" cy="160" r="8" fill="#E2E8F0"/>
+                  <circle class="ke-puff-2" cx="8" cy="154" r="6" fill="#CBD5E1"/>
+                ` : ''}
+                <!-- 橘色卡車貨斗與四格木板 -->
+                <rect x="18" y="106" width="106" height="48" rx="6" fill="#FB923C" stroke="#C2410C" stroke-width="4.5" stroke-linejoin="round"/>
+                <rect x="26" y="114" width="18" height="32" rx="3" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5"/>
+                <rect x="50" y="114" width="18" height="32" rx="3" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5"/>
+                <rect x="74" y="114" width="18" height="32" rx="3" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5"/>
+                <rect x="98" y="114" width="18" height="32" rx="3" fill="#FDBA74" stroke="#EA580C" stroke-width="2.5"/>
+                <!-- 車底橫樑 -->
+                <rect x="14" y="152" width="116" height="10" rx="4" fill="#EA580C"/>
+                <!-- 兩個滾動的黑色輪胎 -->
+                <g class="ke-wheel">
+                  <circle cx="44" cy="172" r="18" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+                  <circle cx="44" cy="172" r="8" fill="#F8FAFC"/>
+                  <circle cx="44" cy="172" r="3" fill="#475569"/>
+                  <circle cx="44" cy="161" r="2.2" fill="#94A3B8"/>
+                  <circle cx="44" cy="183" r="2.2" fill="#94A3B8"/>
+                </g>
+                <g class="ke-wheel">
+                  <circle cx="102" cy="172" r="18" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+                  <circle cx="102" cy="172" r="8" fill="#F8FAFC"/>
+                  <circle cx="102" cy="172" r="3" fill="#475569"/>
+                  <circle cx="102" cy="161" r="2.2" fill="#94A3B8"/>
+                  <circle cx="102" cy="183" r="2.2" fill="#94A3B8"/>
+                </g>
+                <!-- 右側超醒目、方正標準藍色大 ㄎ 卡車車頭 -->
+                <g class="ke-cab-stroke">
+                  <text x="176" y="168" text-anchor="middle" class="zhuyin-font" font-size="116" fill="#2563EB" stroke="#FFFFFF" stroke-width="7" paint-order="stroke">ㄎ</text>
+                </g>
+              </g>
+            </svg>`;
+
+        case 'qi': // ㄑ 油漆ㄑ（ㄑ 位於上方清晰區，油漆桶與畫筆置於最下方且塗完後移開淡出，絕不擋住 ㄑ）
+          return `
+            <svg viewBox="0 0 240 240" class="${cls}">
+              <rect width="240" height="240" rx="30" fill="#FFFFFF"/>
+              <!-- 黃、橘、紅三色彩虹油漆 ㄑ（集中於上方 y=22~162，與底部油漆桶保留寬闊白邊） -->
+              <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path class="qi-stroke" d="M172,22 L62,76 L172,130" stroke="#FACC15" stroke-width="18"/>
+                <path class="qi-stroke" d="M172,38 L62,92 L172,146" stroke="#FB923C" stroke-width="20"/>
+                <path class="qi-stroke" d="M172,54 L62,108 L172,162" stroke="#DC2626" stroke-width="22"/>
+              </g>
+              <!-- 塗完後疊加最醒目的鮮紅粗體 ㄑ，讓注音輪廓更清楚強烈 -->
+              <path class="qi-red-bold" d="M172,44 L62,98 L172,152"
+                    fill="none" stroke="#DC2626" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"
+                    style="filter: drop-shadow(0 0 6px rgba(220, 38, 38, 0.35));"/>
+              <!-- 底部兩個小巧油漆桶（緊貼最下方 y=198~228，完全不碰觸 ㄑ） -->
+              <g class="qi-buckets">
+                <!-- 左側黃色油漆桶 -->
+                <path d="M56,200 L59,226 C59,229 83,229 83,226 L86,200 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="71" cy="200" rx="15" ry="4.5" fill="#FACC15" stroke="#64748B" stroke-width="2.5"/>
+                <path d="M59,202 Q71,210 80,203 L80,213 Q75,217 72,211 L69,216 Q64,218 62,210 Z" fill="#FACC15"/>
+                <!-- 右側鮮紅色油漆桶 -->
+                <path d="M154,200 L157,226 C157,229 181,229 181,226 L184,200 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="169" cy="200" rx="15" ry="4.5" fill="#DC2626" stroke="#64748B" stroke-width="2.5"/>
+                <path d="M157,202 Q169,210 178,203 L178,213 Q173,217 170,211 L167,216 Q162,218 160,210 Z" fill="#DC2626"/>
+              </g>
+              <!-- 油漆畫筆（一開始停在最下方兩桶中間 y=190~228，塗完後向右移開並完全淡出） -->
+              <g class="qi-brush">
+                <rect x="115" y="206" width="10" height="22" rx="4" fill="#D97706" stroke="#78350F" stroke-width="2.5"/>
+                <rect x="110" y="199" width="20" height="8" rx="2" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+                <path d="M109,199 L107,185 L133,185 L131,199 Z" fill="#DC2626" stroke="#991B1B" stroke-width="2" stroke-linejoin="round"/>
+                <rect x="109" y="185" width="22" height="5" fill="#FACC15"/>
+                <rect x="109" y="190" width="22" height="5" fill="#FB923C"/>
+              </g>
+              <!-- 塗完閃亮星星 -->
+              <text class="qi-sparkle" x="34" y="54" font-size="22">✨</text>
+              <text class="qi-sparkle" x="188" y="122" font-size="22" style="animation-delay:2.15s">✨</text>
+            </svg>`;
       }
       return '';
     }
@@ -1510,6 +1746,79 @@
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
           noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
           noise.start(now);
+        } else if (type === 'monkeySqueak') {
+          // 猴子 ㄗㄗㄗ：三聲清脆「ㄗ、ㄗ、ㄗ」齒擦氣音＋活潑高音叫聲
+          [0.08, 0.36, 0.64].forEach((offset) => {
+            const t = now + offset;
+            // 1. 高頻齒擦音（模擬 ㄗ 的清脆「tz」起始音）
+            const bufLen = Math.floor(ctx.sampleRate * 0.08);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) {
+              ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.35));
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buf;
+            const hp = ctx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.frequency.setValueAtTime(5200, t);
+            hp.Q.setValueAtTime(2.5, t);
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.24, t);
+            nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+            noise.connect(hp); hp.connect(nGain); nGain.connect(ctx.destination);
+            noise.start(t);
+
+            // 2. 可愛高音猴子叫聲
+            const osc = ctx.createOscillator(), gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1250, t + 0.02);
+            osc.frequency.exponentialRampToValueAtTime(2100, t + 0.09);
+            osc.frequency.exponentialRampToValueAtTime(1450, t + 0.17);
+            gain.gain.setValueAtTime(0.13, t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(t + 0.02); osc.stop(t + 0.19);
+          });
+        } else if (type === 'truckHorn') {
+          // 卡車 ㄎ：可愛雙音「叭—叭！」喇叭聲
+          [0.55, 0.85].forEach((offset, idx) => {
+            const dur = idx === 0 ? 0.18 : 0.3;
+            [330, 415].forEach(freq => {
+              const osc = ctx.createOscillator(), gain = ctx.createGain();
+              osc.type = 'sawtooth';
+              const filter = ctx.createBiquadFilter();
+              filter.type = 'lowpass'; filter.frequency.setValueAtTime(950, now + offset);
+              osc.frequency.setValueAtTime(freq, now + offset);
+              gain.gain.setValueAtTime(0.09, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + dur);
+              osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+              osc.start(now + offset); osc.stop(now + offset + dur + 0.02);
+            });
+          });
+        } else if (type === 'brushSwish') {
+          // 油漆 ㄑ：兩筆刷刷塗色聲
+          [0.82, 1.45].forEach((offset) => {
+            const t = now + offset;
+            const bufferSize = Math.floor(ctx.sampleRate * 0.28);
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+              const env = Math.sin((i / bufferSize) * Math.PI);
+              data[i] = (Math.random() * 2 - 1) * env;
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1400, t);
+            filter.frequency.exponentialRampToValueAtTime(750, t + 0.26);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.2, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+            noise.start(t);
+          });
         }
       } catch (e) {}
     }
@@ -1517,6 +1826,9 @@
     function playCardThemeSFX(id) {
       if (id === 'po') playSFX('grapePops');
       else if (id === 'mo') playSFX('meow');
+      else if (id === 'zi') playSFX('monkeySqueak');
+      else if (id === 'ke') playSFX('truckHorn');
+      else if (id === 'qi') playSFX('brushSwish');
     }
 
     function speakText(text, onEndCallback = null) {
@@ -1596,6 +1908,7 @@
       cooldownMs: 1200,       // 防手抖連點鎖定 (0 / 800 / 1200 / 1800)
       eggHoldMs: 800,         // 魔法蛋長按時間 (500 / 800 / 1200)
       totalQuestions: 5,      // 每回合題數 (3 / 5 / 8 / 10)
+      optionCount: 2,         // 選項數量：2=二選一, 3=三選一
       speechRate: 0.85,       // 語音速度 (0.7 / 0.85 / 1.0)
       activeIds: BUILTIN_PHONETIC_DATA.map(d => d.id),
       stars: 0,
@@ -1609,6 +1922,7 @@
       currentTarget: null,
       currentOptions: [],
       lastTargetId: null,
+      questionQueue: [],
       eggHatched: false,
       advanceTimer: null,
       spotlightOpenedAt: 0
@@ -1655,6 +1969,7 @@
           cooldownMs: gameState.cooldownMs,
           eggHoldMs: gameState.eggHoldMs,
           totalQuestions: gameState.totalQuestions,
+          optionCount: gameState.optionCount,
           speechRate: gameState.speechRate,
           activeIds: gameState.activeIds,
           customSymbols: customSymbols,
@@ -1673,6 +1988,7 @@
       if (typeof s.cooldownMs === 'number') gameState.cooldownMs = s.cooldownMs;
       if (typeof s.eggHoldMs === 'number') gameState.eggHoldMs = s.eggHoldMs;
       if ([3, 5, 8, 10].includes(s.totalQuestions)) gameState.totalQuestions = s.totalQuestions;
+      if ([2, 3].includes(s.optionCount)) gameState.optionCount = s.optionCount;
       if (typeof s.speechRate === 'number') gameState.speechRate = s.speechRate;
       if (Array.isArray(s.activeIds)) {
         const validIds = getAllPhoneticData().map(d => d.id);
@@ -1791,7 +2107,7 @@
       const slot = document.getElementById('spotlight-svg-slot');
       const label = document.getElementById('spotlight-label');
       slot.innerHTML = renderPictureCardHTML(item, true);
-      label.textContent = `${item.symbol}，${item.word}${item.symbol}`;
+      label.textContent = getItemLabel(item);
       gameState.spotlightOpenedAt = Date.now();
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -2141,6 +2457,7 @@
       gameState.questionHadWrongAttempt = false;
       gameState.roundDetails = [];
       gameState.lastTargetId = null;
+      gameState.questionQueue = [];
       updateStarBars();
       updateAccuracyBadge();
     }
@@ -2202,16 +2519,42 @@
       return pool.length >= 2 ? pool : all.slice(0, 2);
     }
 
+    function buildShuffledQueue(pool, avoidFirstId) {
+      const arr = [...pool];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      // 避免跨輪重洗時，新一輪第 1 題剛好跟上一輪最後 1 題重複
+      if (avoidFirstId && arr.length > 1 && arr[0].id === avoidFirstId) {
+        const swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+        [arr[0], arr[swapIdx]] = [arr[swapIdx], arr[0]];
+      }
+      return arr;
+    }
+
     function pickQuestionData() {
       const pool = getActivePool();
-      let candidates = pool.filter(d => d.id !== gameState.lastTargetId);
-      if (candidates.length === 0) candidates = pool;
-      const target = candidates[Math.floor(Math.random() * candidates.length)];
+      const validIds = new Set(pool.map(d => d.id));
+      gameState.questionQueue = (gameState.questionQueue || []).filter(item => validIds.has(item.id));
+      if (gameState.questionQueue.length === 0) {
+        gameState.questionQueue = buildShuffledQueue(pool, gameState.lastTargetId);
+      }
+      const target = gameState.questionQueue.shift();
       gameState.lastTargetId = target.id;
 
+      // 依後台設定決定二選一或三選一（若勾選注音少於 3 個，自動安全降級為二選一）
+      const desiredCount = Math.min(gameState.optionCount || 2, pool.length);
       const others = pool.filter(d => d.id !== target.id);
-      const distractor = others[Math.floor(Math.random() * others.length)];
-      const options = Math.random() < 0.5 ? [target, distractor] : [distractor, target];
+      for (let i = others.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [others[i], others[j]] = [others[j], others[i]];
+      }
+      const options = [target, ...others.slice(0, desiredCount - 1)];
+      for (let i = options.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [options[i], options[j]] = [options[j], options[i]];
+      }
 
       gameState.currentTarget = target;
       gameState.currentOptions = options;
@@ -2335,40 +2678,91 @@
 
     /**
      * ============================================================================
-     * 9. 玩法 1：餵食小怪獸（左右極端分離、純注音超大選項、零干擾文字）
+     * 9. 玩法 1：餵食小怪獸（二選一左右極端分離；三選一採大倒三角分散佈局，零干擾文字）
      * ============================================================================
      */
     function renderMonsterMode() {
       const target = gameState.currentTarget;
-      const [optLeft, optRight] = gameState.currentOptions;
+      const options = gameState.currentOptions;
+      const isThree = options.length === 3;
       const stage = document.getElementById('game-stage');
 
+      const btnStyles = isThree
+        ? [
+            'from-amber-200 to-amber-300 border-amber-500 text-amber-950',
+            'from-pink-200 to-rose-200 border-rose-400 text-rose-950',
+            'from-sky-200 to-sky-300 border-sky-500 text-sky-950'
+          ]
+        : [
+            'from-amber-200 to-amber-300 border-amber-500 text-amber-950',
+            'from-sky-200 to-sky-300 border-sky-500 text-sky-950'
+          ];
+
+      if (isThree) {
+        // 三選一：大倒三角分散（0=最左中、2=最右中、1=最底中），上方題目圖卡放大更明確
+        const makeTriBtn = (idx) => `
+          <button id="opt-btn-${idx}" type="button" onclick="handleMonsterChoice(${idx}, this)"
+                  class="game-interactive candy-btn w-32 h-24 sm:w-44 sm:h-32 md:w-52 md:h-36 rounded-[2.2rem] border-4 border-b-[10px] bg-gradient-to-b ${btnStyles[idx]} shadow-xl flex items-center justify-center">
+            <span class="zhuyin-font text-6xl sm:text-7xl md:text-8xl drop-shadow-sm">${options[idx].symbol}</span>
+          </button>
+        `;
+
+        stage.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-between py-1 sm:py-1.5">
+            <!-- 上方中央：啵啵小怪獸 ＋ 放大版目標圖像記憶卡 -->
+            <div class="flex items-center justify-center gap-3 sm:gap-5 bg-white/95 px-4 py-2 sm:px-6 sm:py-2.5 rounded-[2.2rem] border-4 border-amber-300 shadow-xl shrink-0">
+              <div id="monster-avatar" class="w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 shrink-0">${getBoboMonsterSVG('idle')}</div>
+              <div class="relative flex flex-col items-center">
+                <button type="button" onclick="speakItem(gameState.currentTarget)"
+                        class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-3xl border-4 sm:border-[5px] border-amber-400 bg-white shadow-lg overflow-hidden active:scale-95 transition-transform"
+                        title="點一下重聽注音">
+                  ${renderPictureCardHTML(target, false)}
+                  <span class="absolute bottom-2 right-2 w-10 h-10 rounded-full bg-amber-400/95 text-amber-950 flex items-center justify-center text-xl shadow-md">🔊</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 下半部大倒三角選項區：左極端、右極端、底部正中央 -->
+            <div class="flex-1 w-full flex flex-col justify-between py-1.5 sm:py-2">
+              <div class="w-full flex items-center justify-between px-1 sm:px-4">
+                ${makeTriBtn(0)}
+                ${makeTriBtn(2)}
+              </div>
+              <div class="w-full flex items-center justify-center">
+                ${makeTriBtn(1)}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 二選一：維持最左與最右極端分離，上方目標圖卡大幅放大
+      const buttonsHtml = options.map((opt, idx) => `
+        <button id="opt-btn-${idx}" type="button" onclick="handleMonsterChoice(${idx}, this)"
+                class="game-interactive candy-btn w-[36%] sm:w-[32%] h-36 sm:h-48 rounded-[2.5rem] border-4 border-b-[10px] bg-gradient-to-b ${btnStyles[idx % btnStyles.length]} shadow-xl flex items-center justify-center">
+          <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl drop-shadow-sm">${opt.symbol}</span>
+        </button>
+      `).join('');
+
       stage.innerHTML = `
-        <div class="w-full h-full flex flex-col items-center justify-between py-1 sm:py-2 max-w-5xl">
-          <!-- 上方：啵啵小怪獸 ＋ 目標圖像記憶卡（點擊可重聽語音） -->
-          <div class="flex items-center justify-center gap-3 sm:gap-6 bg-white/90 px-4 py-3 sm:px-7 sm:py-4 rounded-[2.4rem] border-4 border-amber-300 shadow-xl">
-            <div id="monster-avatar" class="w-28 h-28 sm:w-36 sm:h-36 shrink-0">${getBoboMonsterSVG('idle')}</div>
+        <div class="w-full h-full flex flex-col items-center justify-between py-1 sm:py-2 max-w-6xl">
+          <!-- 上方：啵啵小怪獸 ＋ 超大目標圖像記憶卡（點擊可重聽語音） -->
+          <div class="flex items-center justify-center gap-3 sm:gap-6 bg-white/95 px-4 py-2.5 sm:px-7 sm:py-3.5 rounded-[2.4rem] border-4 border-amber-300 shadow-xl">
+            <div id="monster-avatar" class="w-24 h-24 sm:w-36 sm:h-36 shrink-0">${getBoboMonsterSVG('idle')}</div>
             <div class="relative flex flex-col items-center">
               <button type="button" onclick="speakItem(gameState.currentTarget)"
-                      class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl border-4 border-amber-300 bg-white shadow-md overflow-hidden active:scale-95 transition-transform"
+                      class="relative w-48 h-48 sm:w-60 sm:h-60 md:w-64 md:h-64 rounded-3xl border-4 sm:border-[5px] border-amber-400 bg-white shadow-lg overflow-hidden active:scale-95 transition-transform"
                       title="點一下重聽注音">
                 ${renderPictureCardHTML(target, false)}
-                <span class="absolute bottom-1.5 right-1.5 w-9 h-9 rounded-full bg-amber-400/95 text-amber-950 flex items-center justify-center text-lg shadow">🔊</span>
+                <span class="absolute bottom-2 right-2 w-10 h-10 rounded-full bg-amber-400/95 text-amber-950 flex items-center justify-center text-xl shadow-md">🔊</span>
               </button>
             </div>
           </div>
 
-          <!-- 下方：左右極端分離的超大糖果純注音按鈕（中間保留超大安全空白區） -->
-          <div class="w-full flex items-center justify-between gap-8 sm:gap-16 px-1 sm:px-4 mt-auto mb-1 sm:mb-3">
-            <button id="opt-btn-0" type="button" onclick="handleMonsterChoice(0, this)"
-                    class="game-interactive candy-btn w-[36%] sm:w-[32%] h-40 sm:h-52 rounded-[2.5rem] bg-gradient-to-b from-amber-200 to-amber-300 border-4 border-b-[10px] border-amber-500 shadow-xl flex items-center justify-center">
-              <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl text-amber-950 drop-shadow-sm">${optLeft.symbol}</span>
-            </button>
-
-            <button id="opt-btn-1" type="button" onclick="handleMonsterChoice(1, this)"
-                    class="game-interactive candy-btn w-[36%] sm:w-[32%] h-40 sm:h-52 rounded-[2.5rem] bg-gradient-to-b from-sky-200 to-sky-300 border-4 border-b-[10px] border-sky-500 shadow-xl flex items-center justify-center">
-              <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl text-sky-950 drop-shadow-sm">${optRight.symbol}</span>
-            </button>
+          <!-- 下方：超大糖果純注音按鈕（左右極端分離） -->
+          <div class="w-full flex items-center justify-between gap-8 sm:gap-16 px-1 sm:px-4 mt-auto mb-1 sm:mb-2">
+            ${buttonsHtml}
           </div>
         </div>
       `;
@@ -2459,7 +2853,7 @@
               </div>
               <button type="button" onclick="replayMagicCardAnimation()"
                       class="mt-2.5 bg-amber-400 hover:bg-amber-500 text-amber-950 font-black px-5 py-1.5 rounded-full text-xl sm:text-2xl shadow">
-                🔊 ${target.symbol}，${target.word}${target.symbol}
+                🔊 ${getItemLabel(target)}
               </button>
             </div>
 
@@ -2606,7 +3000,7 @@
           revealedWrap.classList.remove('hidden');
           revealedWrap.classList.add('flex', 'card-pop-in');
         }
-        if (promptPill) promptPill.textContent = `✨ 孵出來了！是「${target.symbol}，${target.word}${target.symbol}」！`;
+        if (promptPill) promptPill.textContent = `✨ 孵出來了！是「${getItemLabel(target)}」！`;
         if (nextBtn) nextBtn.classList.remove('hidden');
 
         gameState.spotlightOpenedAt = Date.now();
@@ -2623,22 +3017,79 @@
 
     /**
      * ============================================================================
-     * 11. 玩法 3：夢幻泡泡派對（左右大幅分開、泡泡內僅顯示純注音）
+     * 11. 玩法 3：夢幻泡泡派對（二選一左右分開；三選一採大倒三角分散佈局，泡泡內僅顯示純注音）
      * ============================================================================
      */
     function renderBubbleMode() {
       const target = gameState.currentTarget;
-      const [optLeft, optRight] = gameState.currentOptions;
+      const options = gameState.currentOptions;
+      const isThree = options.length === 3;
       const stage = document.getElementById('game-stage');
 
+      const bubbleColors = isThree
+        ? ['text-indigo-900', 'text-rose-800', 'text-purple-900']
+        : ['text-indigo-900', 'text-purple-900'];
+      const bubbleAnims = ['bubble-a', 'bubble-b', 'bubble-a'];
+
+      if (isThree) {
+        const makeTriBubble = (idx) => `
+          <button id="bubble-btn-${idx}" type="button" onclick="handleBubbleChoice(${idx}, this)"
+                  class="game-interactive candy-btn soap-bubble ${bubbleAnims[idx]} w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full border-4 border-white flex items-center justify-center"
+                  ${idx === 2 ? 'style="animation-delay: -1.4s;"' : ''}>
+            <span class="zhuyin-font text-6xl sm:text-7xl md:text-8xl ${bubbleColors[idx]} drop-shadow-sm">${options[idx].symbol}</span>
+          </button>
+        `;
+
+        stage.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-between py-1 sm:py-1.5">
+            <!-- 上方中央：放大版目標圖卡提示 -->
+            <div class="flex items-center gap-3 sm:gap-5 bg-white/95 px-4 py-2 sm:px-6 sm:py-2.5 rounded-[2.2rem] border-4 border-sky-300 shadow-lg shrink-0">
+              <button type="button" onclick="speakItem(gameState.currentTarget)"
+                      class="relative w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-3xl border-4 sm:border-[5px] border-sky-400 bg-white shadow-lg overflow-hidden active:scale-95 transition-transform"
+                      title="點一下重聽注音">
+                ${renderPictureCardHTML(target, false)}
+                <span class="absolute bottom-2 right-2 w-10 h-10 rounded-full bg-sky-400 text-white flex items-center justify-center text-xl shadow-md">🔊</span>
+              </button>
+              <div class="text-left">
+                <div class="text-lg sm:text-2xl font-black text-sky-900">🫧 戳破泡泡！</div>
+                <button type="button" onclick="speakItem(gameState.currentTarget)"
+                        class="mt-2 px-4 py-1.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 font-black text-sm sm:text-base">
+                  🔊 再聽一次
+                </button>
+              </div>
+            </div>
+
+            <!-- 下半部大倒三角泡泡區：左極端、右極端、底部正中央 -->
+            <div class="flex-1 w-full flex flex-col justify-between py-1.5 sm:py-2">
+              <div class="w-full flex items-center justify-between px-2 sm:px-6">
+                ${makeTriBubble(0)}
+                ${makeTriBubble(2)}
+              </div>
+              <div class="w-full flex items-center justify-center">
+                ${makeTriBubble(1)}
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const bubblesHtml = options.map((opt, idx) => `
+        <button id="bubble-btn-${idx}" type="button" onclick="handleBubbleChoice(${idx}, this)"
+                class="game-interactive candy-btn soap-bubble ${bubbleAnims[idx % bubbleAnims.length]} w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full border-4 border-white flex items-center justify-center">
+          <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl ${bubbleColors[idx % bubbleColors.length]} drop-shadow-sm">${opt.symbol}</span>
+        </button>
+      `).join('');
+
       stage.innerHTML = `
-        <div class="w-full h-full flex flex-col items-center justify-between py-1 sm:py-2 max-w-5xl">
-          <!-- 上方：目標圖卡提示（點一下重聽語音） -->
-          <div class="flex items-center gap-3 sm:gap-5 bg-white/90 px-5 py-3 rounded-[2.2rem] border-4 border-sky-300 shadow-lg">
+        <div class="w-full h-full flex flex-col items-center justify-between py-1 sm:py-2 max-w-6xl">
+          <!-- 上方：超大目標圖卡提示（點一下重聽語音） -->
+          <div class="flex items-center gap-3 sm:gap-5 bg-white/95 px-4 py-2.5 sm:px-6 sm:py-3 rounded-[2.2rem] border-4 border-sky-300 shadow-lg">
             <button type="button" onclick="speakItem(gameState.currentTarget)"
-                    class="relative w-32 h-32 sm:w-40 sm:h-40 rounded-3xl border-4 border-sky-200 bg-white shadow overflow-hidden active:scale-95 transition-transform">
+                    class="relative w-48 h-48 sm:w-60 sm:h-60 md:w-64 md:h-64 rounded-3xl border-4 sm:border-[5px] border-sky-400 bg-white shadow-lg overflow-hidden active:scale-95 transition-transform"
+                    title="點一下重聽注音">
               ${renderPictureCardHTML(target, false)}
-              <span class="absolute bottom-1.5 right-1.5 w-8 h-8 rounded-full bg-sky-400 text-white flex items-center justify-center text-base shadow">🔊</span>
+              <span class="absolute bottom-2 right-2 w-10 h-10 rounded-full bg-sky-400 text-white flex items-center justify-center text-xl shadow-md">🔊</span>
             </button>
             <div class="text-left">
               <div class="text-lg sm:text-2xl font-black text-sky-900">🫧 戳破泡泡！</div>
@@ -2649,17 +3100,9 @@
             </div>
           </div>
 
-          <!-- 下方：左右極端分離的超大夢幻泡泡（只放純注音） -->
+          <!-- 下方：超大夢幻泡泡（左右極端分離，只放純注音） -->
           <div class="w-full flex items-center justify-between gap-8 sm:gap-16 px-2 sm:px-8 my-auto">
-            <button id="bubble-btn-0" type="button" onclick="handleBubbleChoice(0, this)"
-                    class="game-interactive candy-btn soap-bubble bubble-a w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full border-4 border-white flex items-center justify-center">
-              <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl text-indigo-900 drop-shadow-sm">${optLeft.symbol}</span>
-            </button>
-
-            <button id="bubble-btn-1" type="button" onclick="handleBubbleChoice(1, this)"
-                    class="game-interactive candy-btn soap-bubble bubble-b w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 rounded-full border-4 border-white flex items-center justify-center">
-              <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl text-purple-900 drop-shadow-sm">${optRight.symbol}</span>
-            </button>
+            ${bubblesHtml}
           </div>
         </div>
       `;
@@ -2708,6 +3151,7 @@
           cooldownMs: gameState.cooldownMs,
           eggHoldMs: gameState.eggHoldMs,
           totalQuestions: gameState.totalQuestions,
+          optionCount: gameState.optionCount,
           speechRate: gameState.speechRate,
           activeIds: gameState.activeIds,
           customSymbols: customSymbols,
@@ -2723,6 +3167,14 @@
         if (!raw) return;
         const s = JSON.parse(raw);
         applyCloudConfig(s);
+        // 首次更新自動將新加入的 ㄗ、ㄎ、ㄑ 納入今日題庫（不影響原有錄音與設定）
+        if (!localStorage.getItem('zhuyin_migrated_z_k_q_v1')) {
+          ['zi', 'ke', 'qi'].forEach(id => {
+            if (!gameState.activeIds.includes(id)) gameState.activeIds.push(id);
+          });
+          localStorage.setItem('zhuyin_migrated_z_k_q_v1', '1');
+          saveSettings();
+        }
       } catch (e) {}
     }
 
@@ -2730,8 +3182,9 @@
       const modeBadge = document.getElementById('mode-status-badge');
       if (modeBadge) {
         const animTxt = gameState.enableAnimation ? '動畫ON' : '原圖檔';
+        const optTxt = `${gameState.optionCount}選1`;
         const cdTxt = gameState.cooldownMs > 0 ? `${(gameState.cooldownMs / 1000).toFixed(1)}秒` : '關閉';
-        modeBadge.textContent = `${animTxt} ｜ 防連點：${cdTxt}`;
+        modeBadge.textContent = `${animTxt} ｜ ${optTxt} ｜ 防連點：${cdTxt}`;
       }
     }
 
@@ -2773,6 +3226,9 @@
       document.querySelectorAll('.setting-totalq-btn').forEach(btn => {
         styleBtn(btn, Number(btn.dataset.totalq) === gameState.totalQuestions);
       });
+      document.querySelectorAll('.setting-optcount-btn').forEach(btn => {
+        styleBtn(btn, Number(btn.dataset.optcount) === gameState.optionCount);
+      });
       document.querySelectorAll('.setting-cooldown-btn').forEach(btn => {
         styleBtn(btn, Number(btn.dataset.cooldown) === gameState.cooldownMs);
       });
@@ -2797,6 +3253,22 @@
           gameState.totalQuestions = Number(btn.dataset.totalq);
           syncTeacherModalButtons();
           saveSettings();
+        });
+      });
+      document.querySelectorAll('.setting-optcount-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          gameState.optionCount = Number(btn.dataset.optcount);
+          syncTeacherModalButtons();
+          saveSettings();
+          const warn = document.getElementById('checklist-warning');
+          if (warn) {
+            if (gameState.optionCount === 3 && gameState.activeIds.length < 3) {
+              warn.textContent = '💡 三選一模式建議勾選至少 3 個注音（目前僅選 2 個時會自動以二選一進行）。';
+              warn.classList.remove('hidden');
+            } else {
+              warn.classList.add('hidden');
+            }
+          }
         });
       });
       document.querySelectorAll('.setting-cooldown-btn').forEach(btn => {
@@ -3165,7 +3637,10 @@
       const warn = document.getElementById('checklist-warning');
       if (gameState.activeIds.includes(id)) {
         if (gameState.activeIds.length <= 2) {
-          if (warn) warn.classList.remove('hidden');
+          if (warn) {
+            warn.textContent = '⚠️ 請至少勾選 2 個注音符號才能進行配對遊戲喔！';
+            warn.classList.remove('hidden');
+          }
           playSFX('boing');
           return;
         }
@@ -3181,6 +3656,8 @@
       const allIds = getAllPhoneticData().map(d => d.id);
       if (preset === 'all') {
         gameState.activeIds = allIds;
+      } else if (preset === 'new3') {
+        gameState.activeIds = ['zi', 'ke', 'qi'];
       } else if (preset === 'fixed5') {
         gameState.activeIds = ['bo', 'de', 'wu', 'he', 'fe'];
       } else if (preset === 'new2') {
