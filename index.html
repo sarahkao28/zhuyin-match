@@ -652,6 +652,103 @@
     .animate-play .custom-anim-wiggle { animation: customWiggle 0.65s ease-in-out 3; }
     .animate-play .custom-anim-steam-line { animation: steamRise 1.2s ease-in-out infinite; }
     .animate-play .custom-anim-sparkle { animation: sparkleFlash 0.8s ease-in-out 3; }
+      /* 15. 厶 雨傘厶 */
+    @keyframes siUmbrellaOpen {
+      0% { transform: scaleX(0.28) scaleY(0.85) translateY(14px); }
+      28% { transform: scaleX(1.12) scaleY(0.94) translateY(-6px); }
+      44% { transform: scaleX(0.96) scaleY(1.04) translateY(2px); }
+      60%, 100% { transform: scaleX(1) scaleY(1) translateY(0); }
+    }
+    @keyframes siUmbrellaSway {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-4deg); }
+      70% { transform: rotate(4deg); }
+    }
+    @keyframes siKidAppear {
+      0%, 18% { transform: translateX(48px) scale(0.85); opacity: 0; }
+      42%, 100% { transform: translateX(0px) scale(1); opacity: 1; }
+    }
+    @keyframes siRainFall {
+      0% { transform: translate(6px, -22px); opacity: 0; }
+      20% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translate(-12px, 56px); opacity: 0; }
+    }
+    .animate-play .si-canopy { transform-box: view-box; transform-origin: 114px 106px; animation: siUmbrellaOpen 1.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-play .si-umbrella-whole { transform-box: view-box; transform-origin: 114px 180px; animation: siUmbrellaSway 2.2s 0.9s ease-in-out infinite; }
+    .animate-play .si-kid { transform-origin: center bottom; animation: siKidAppear 1.5s ease-out forwards; }
+    .animate-play .si-rain-1 { animation: siRainFall 1.1s 0.1s linear infinite; }
+    .animate-play .si-rain-2 { animation: siRainFall 1.1s 0.45s linear infinite; }
+    .animate-play .si-rain-3 { animation: siRainFall 1.1s 0.78s linear infinite; }
+
+    /* 16. ㄕ 老鼠ㄕ */
+    @keyframes shiFullMouseStage {
+      0% { transform: translateX(-40px) scale(0.8); opacity: 0; }
+      16% { transform: translateX(4px) scale(1.04); opacity: 1; }
+      24%, 40% { transform: translateX(0px) scale(1); opacity: 1; }
+      50%, 100% { transform: translateX(10px) scale(0.92); opacity: 0; }
+    }
+    @keyframes shiZhuyinReveal {
+      0%, 42% { transform: scale(0.75); opacity: 0; }
+      58% { transform: scale(1.06); opacity: 1; }
+      68%, 100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shiNibble {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      35% { transform: translateX(12px) rotate(4deg); }
+      55% { transform: translateX(6px) rotate(-1deg); }
+      75% { transform: translateX(13px) rotate(4deg); }
+    }
+    @keyframes shiCheeseShake {
+      0%, 55%, 100% { transform: rotate(0deg) scale(1); }
+      68% { transform: rotate(4deg) scale(0.96); }
+      82% { transform: rotate(-3deg) scale(0.98); }
+    }
+    @keyframes shiCrumbPop {
+      0%, 55% { transform: translate(0, 0) scale(0); opacity: 0; }
+      70% { transform: translate(-8px, -14px) scale(1.1); opacity: 1; }
+      100% { transform: translate(-14px, -24px) scale(0.4); opacity: 0; }
+    }
+    .animate-play .shi-full-mouse { transform-origin: center; animation: shiFullMouseStage 3.4s ease-in-out forwards; }
+    .animate-play .shi-zhuyin-reveal { transform-origin: center; animation: shiZhuyinReveal 3.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-play .shi-nibble-group { transform-box: view-box; transform-origin: 90px 140px; animation: shiNibble 1.1s 1.75s ease-in-out infinite; }
+    .animate-play .shi-cheese { transform-origin: center bottom; animation: shiCheeseShake 1.1s 1.75s ease-in-out infinite; }
+    .animate-play .shi-crumb-1 { animation: shiCrumbPop 1.1s 1.75s ease-out infinite; }
+    .animate-play .shi-crumb-2 { animation: shiCrumbPop 1.1s 1.95s ease-out infinite; }
+
+    /* 17. ㄩ 魚缸ㄩ */
+    @keyframes yuFishPinkSwim {
+      0%, 100% { transform: translate(0px, 0px) scaleX(1); }
+      22% { transform: translate(-44px, -6px) scaleX(1); }
+      45% { transform: translate(-54px, 4px) scaleX(1); }
+      50% { transform: translate(-54px, 4px) scaleX(-1); }
+      75% { transform: translate(-12px, -5px) scaleX(-1); }
+      95% { transform: translate(0px, 0px) scaleX(-1); }
+    }
+    @keyframes yuFishGreenSwim {
+      0%, 100% { transform: translate(0px, 0px) scaleX(1); }
+      25% { transform: translate(42px, -7px) scaleX(1); }
+      46% { transform: translate(56px, 2px) scaleX(1); }
+      50% { transform: translate(56px, 2px) scaleX(-1); }
+      78% { transform: translate(14px, 6px) scaleX(-1); }
+      96% { transform: translate(0px, 0px) scaleX(-1); }
+    }
+    @keyframes yuWaterWave {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-10px); }
+    }
+    @keyframes yuBubbleRise {
+      0% { transform: translateY(16px) scale(0.5); opacity: 0; }
+      35% { opacity: 0.9; }
+      100% { transform: translateY(-42px) scale(1.1); opacity: 0; }
+    }
+    .animate-play .yu-fish-pink { transform-box: fill-box; transform-origin: center; animation: yuFishPinkSwim 3.4s ease-in-out infinite; }
+    .animate-play .yu-fish-green { transform-box: fill-box; transform-origin: center; animation: yuFishGreenSwim 3.8s ease-in-out infinite; }
+    .animate-play .yu-wave { animation: yuWaterWave 2.2s ease-in-out infinite; }
+    .animate-play .yu-bubble-1 { animation: yuBubbleRise 1.8s 0.2s ease-out infinite; }
+    .animate-play .yu-bubble-2 { animation: yuBubbleRise 1.8s 0.9s ease-out infinite; }
+    .animate-play .yu-bubble-3 { animation: yuBubbleRise 1.8s 1.4s ease-out infinite; }
+    
   </style>
 </head>
 <body class="text-slate-800">
@@ -1021,7 +1118,10 @@
       { id: 'fe', symbol: 'ㄈ', word: '吃飯', speech: 'ㄈ，吃飯ㄈ', color: '#DC2626', imgFile: '7.png', crop: 'full' },
       { id: 'zi', symbol: 'ㄗ', word: '猴子', displayLabel: 'ㄗ，猴子ㄗㄗ叫', speech: 'ㄗ，猴子ㄗㄗ叫，ㄗ，ㄗ，ㄗ', color: '#B45309', imgFile: '8.png', crop: 'full' },
       { id: 'ke', symbol: 'ㄎ', word: '卡車', speech: 'ㄎ，卡車ㄎ', color: '#2563EB', imgFile: '9.png', crop: 'full' },
-      { id: 'qi', symbol: 'ㄑ', word: '油漆', speech: 'ㄑ，油漆ㄑ', color: '#EA580C', imgFile: '10.png', crop: 'full' }
+      { id: 'qi', symbol: 'ㄑ', word: '油漆', speech: 'ㄑ，油漆ㄑ', color: '#EA580C', imgFile: '10.png', crop: 'full' },
+      { id: 'si', symbol: '厶', word: '雨傘', speech: '厶，雨傘厶', color: '#E11D48', imgFile: '11.png', crop: 'full' },
+      { id: 'shi', symbol: 'ㄕ', word: '老鼠', speech: 'ㄕ，老鼠ㄕ', color: '#475569', imgFile: '12.png', crop: 'full' },
+      { id: 'yu', symbol: 'ㄩ', word: '魚缸', speech: 'ㄩ，魚缸ㄩ', color: '#DC2626', imgFile: '13.png', crop: 'full' }
     ];
 
     let customSymbols = [];
@@ -1037,7 +1137,12 @@
       if (!item) return '';
       return item.displayLabel || `${item.symbol}，${item.word}${item.symbol}`;
     }
-
+function renderPureZhuyinHTML(symbol) {
+  if (symbol === 'ㄩ') {
+    return `<svg viewBox="0 0 100 100" class="inline-block w-[0.95em] h-[0.95em] align-middle" aria-label="ㄩ"><path d="M22,24 L22,78 L78,72" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,20 L78,76" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round"/></svg>`;
+  }
+  return symbol;
+}
     /**
      * ============================================================================
      * 2. 11 個專屬圖像記憶 SVG 向量繪本圖產生器（含 .animate-play 連動動畫）
@@ -1578,6 +1683,133 @@
               <text class="qi-sparkle" x="34" y="54" font-size="22">✨</text>
               <text class="qi-sparkle" x="188" y="122" font-size="22" style="animation-delay:2.15s">✨</text>
             </svg>`;
+            case 'si': // 厶 雨傘厶（雨傘撐開，有一個小人在傘下撐著注音 厶 的傘擋雨，完全不與 厶 重疊）
+          return `
+            <svg viewBox="0 0 240 240" class="${cls}">
+              <rect width="240" height="240" rx="30" fill="#FFFFFF"/>
+              ${animated ? `
+                <g stroke="#38BDF8" stroke-width="4" stroke-linecap="round">
+                  <line class="si-rain-1" x1="44" y1="22" x2="36" y2="40"/>
+                  <line class="si-rain-2" x1="188" y1="18" x2="180" y2="36"/>
+                  <line class="si-rain-3" x1="122" y1="14" x2="114" y2="30"/>
+                  <line class="si-rain-1" style="animation-delay:0.55s" x1="204" y1="68" x2="196" y2="86"/>
+                  <line class="si-rain-2" style="animation-delay:0.85s" x1="34" y1="78" x2="26" y2="96"/>
+                </g>
+              ` : ''}
+              ${animated ? `
+                <g class="si-kid">
+                  <path d="M132,188 C134,174 162,174 164,188 L168,224 L128,224 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="3.5" stroke-linejoin="round"/>
+                  <circle cx="148" cy="162" r="16" fill="#FED7AA" stroke="#9A3412" stroke-width="3"/>
+                  <path d="M132,159 C134,143 162,143 164,159 C156,151 140,151 132,159 Z" fill="#78350F"/>
+                  <path d="M140,161 Q143,157 146,161" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M150,161 Q153,157 156,161" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+                  <ellipse cx="138" cy="166" rx="3" ry="1.8" fill="#FB7185" opacity="0.7"/>
+                  <ellipse cx="158" cy="166" rx="3" ry="1.8" fill="#FB7185" opacity="0.7"/>
+                  <path d="M144,168 Q148,172 152,168" fill="none" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M134,184 Q124,185 117,182" fill="none" stroke="#FDE047" stroke-width="8" stroke-linecap="round"/>
+                  <circle cx="115" cy="182" r="5.5" fill="#FED7AA" stroke="#9A3412" stroke-width="2.5"/>
+                </g>
+              ` : ''}
+              <g class="si-umbrella-whole">
+                <rect x="110" y="106" width="7" height="84" rx="3" fill="#F8FAFC" stroke="#475569" stroke-width="3"/>
+                <path d="M113.5,190 L113.5,198 C113.5,206 100,206 100,197" fill="none" stroke="#FACC15" stroke-width="7.5" stroke-linecap="round"/>
+                <path d="M113.5,190 L113.5,198 C113.5,206 100,206 100,197" fill="none" stroke="#A16207" stroke-width="2" stroke-linecap="round"/>
+                <g class="si-canopy">
+                  <path d="M114,22 L54,114 L164,96" fill="none" stroke="#EF4444" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M152,74 L178,118" fill="none" stroke="#EF4444" stroke-width="21" stroke-linecap="round"/>
+                </g>
+              </g>
+            </svg>`;
+            case 'shi': // ㄕ 老鼠ㄕ（一開始是完整可愛小老鼠 -> 變身成注音 ㄕ 老鼠偷吃起司）
+          return `
+            <svg viewBox="0 0 240 240" class="${cls}">
+              <rect width="240" height="240" rx="30" fill="#FFFFFF"/>
+              <g class="shi-cheese">
+                <path d="M140,148 L194,126 C206,124 214,132 214,140 L214,178 L140,192 Z" fill="#FDE047" stroke="#A16207" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M140,148 L194,126 C206,124 214,132 214,140 L140,158 Z" fill="#FEF08A" stroke="#A16207" stroke-width="3" stroke-linejoin="round"/>
+                <ellipse cx="160" cy="170" rx="7" ry="6" fill="#EAB308" stroke="#A16207" stroke-width="2"/>
+                <ellipse cx="182" cy="160" rx="6" ry="5" fill="#EAB308" stroke="#A16207" stroke-width="2"/>
+                <ellipse cx="198" cy="168" rx="5" ry="4.5" fill="#EAB308" stroke="#A16207" stroke-width="2"/>
+                <circle cx="172" cy="178" r="3.5" fill="#EAB308"/>
+                <circle cx="192" cy="146" r="3.5" fill="#EAB308"/>
+              </g>
+              ${animated ? `
+                <circle class="shi-crumb-1" cx="144" cy="148" r="4.5" fill="#FACC15" stroke="#A16207" stroke-width="1.5"/>
+                <circle class="shi-crumb-2" cx="152" cy="142" r="3.5" fill="#FEF08A" stroke="#A16207" stroke-width="1.5"/>
+              ` : ''}
+              ${animated ? `
+                <g class="shi-full-mouse">
+                  <path d="M48,162 C22,168 18,142 36,136" fill="none" stroke="#FDA4AF" stroke-width="6" stroke-linecap="round"/>
+                  <ellipse cx="84" cy="154" rx="38" ry="26" fill="#94A3B8" stroke="#475569" stroke-width="4"/>
+                  <circle cx="90" cy="118" r="15" fill="#94A3B8" stroke="#475569" stroke-width="3.5"/>
+                  <circle cx="90" cy="118" r="8" fill="#FECDD3"/>
+                  <circle cx="110" cy="122" r="14" fill="#94A3B8" stroke="#475569" stroke-width="3.5"/>
+                  <circle cx="110" cy="122" r="7" fill="#FECDD3"/>
+                  <path d="M90,136 C110,128 134,136 140,148 C134,160 112,166 90,162 Z" fill="#94A3B8" stroke="#475569" stroke-width="4"/>
+                  <circle cx="116" cy="144" r="4.5" fill="#0F172A"/>
+                  <circle cx="117.5" cy="142.5" r="1.5" fill="#FFFFFF"/>
+                  <circle cx="140" cy="148" r="6.5" fill="#FB7185" stroke="#BE123C" stroke-width="2"/>
+                  <ellipse cx="70" cy="178" rx="9" ry="5" fill="#FECDD3" stroke="#9F1239" stroke-width="2"/>
+                  <ellipse cx="104" cy="178" rx="9" ry="5" fill="#FECDD3" stroke="#9F1239" stroke-width="2"/>
+                </g>
+              ` : ''}
+              <g class="shi-zhuyin-reveal">
+                <g class="shi-nibble-group">
+                  <polygon points="74,80 84,48 98,80" fill="#CBD5E1" stroke="#475569" stroke-width="3.5" stroke-linejoin="round"/>
+                  <polygon points="80,78 85,58 92,78" fill="#FECDD3"/>
+                  <polygon points="104,80 116,46 128,80" fill="#CBD5E1" stroke="#475569" stroke-width="3.5" stroke-linejoin="round"/>
+                  <polygon points="110,78 116,56 122,78" fill="#FECDD3"/>
+                  <path d="M58,82 L134,80 C140,80 142,88 138,96 L124,126 L62,126 C60,162 48,194 28,214" fill="none" stroke="#475569" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="94" cy="102" r="8.5" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+                  <circle cx="96" cy="102" r="3.8" fill="#0F172A"/>
+                  <circle cx="114" cy="102" r="8.5" fill="#FFFFFF" stroke="#334155" stroke-width="2.5"/>
+                  <circle cx="116" cy="102" r="3.8" fill="#0F172A"/>
+                  <circle cx="132" cy="126" r="10.5" fill="#FB7185" stroke="#BE123C" stroke-width="2.5"/>
+                  <g stroke="#475569" stroke-width="2" stroke-linecap="round">
+                    <line x1="142" y1="118" x2="162" y2="106"/>
+                    <line x1="144" y1="124" x2="166" y2="120"/>
+                    <line x1="122" y1="136" x2="108" y2="152"/>
+                    <line x1="128" y1="138" x2="118" y2="156"/>
+                  </g>
+                </g>
+              </g>
+            </svg>`;
+             case 'yu': // ㄩ 魚缸ㄩ（紅色 ㄩ 魚缸裝滿藍水，裡面有兩隻小魚游來游去）
+          return `
+            <svg viewBox="0 0 240 240" class="${cls}">
+              <rect width="240" height="240" rx="30" fill="#FFFFFF"/>
+              <defs>
+                <clipPath id="yu-tank-clip-${animated ? 'anim' : 'static'}">
+                  <rect x="46" y="76" width="148" height="114" rx="6"/>
+                </clipPath>
+              </defs>
+              <g clip-path="url(#yu-tank-clip-${animated ? 'anim' : 'static'})">
+                <rect x="44" y="86" width="152" height="108" fill="#7DD3FC"/>
+                <path class="yu-wave" d="M30,88 Q55,78 80,88 T130,88 T180,88 T230,88 L230,196 L30,196 Z" fill="#60A5FA" opacity="0.65"/>
+                ${animated ? `
+                  <circle class="yu-bubble-1" cx="76" cy="148" r="4.5" fill="#FFFFFF" opacity="0.85"/>
+                  <circle class="yu-bubble-2" cx="152" cy="134" r="3.5" fill="#FFFFFF" opacity="0.85"/>
+                  <circle class="yu-bubble-3" cx="118" cy="162" r="4" fill="#E0F2FE" opacity="0.9"/>
+                ` : ''}
+                <g class="yu-fish-pink">
+                  <polygon points="168,124 182,115 182,133" fill="#F472B6" stroke="#BE123C" stroke-width="2" stroke-linejoin="round"/>
+                  <ellipse cx="152" cy="124" rx="18" ry="11" fill="#FB7185" stroke="#BE123C" stroke-width="2.5"/>
+                  <path d="M148,113 Q154,106 160,114" fill="#F9A8D4" stroke="#BE123C" stroke-width="2"/>
+                  <circle cx="142" cy="122" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="141" cy="122" r="2" fill="#0F172A"/>
+                  <path d="M135,127 Q138,129 141,127" fill="none" stroke="#9F1239" stroke-width="2" stroke-linecap="round"/>
+                </g>
+                <g class="yu-fish-green">
+                  <polygon points="74,162 60,153 60,171" fill="#4ADE80" stroke="#15803D" stroke-width="2" stroke-linejoin="round"/>
+                  <ellipse cx="90" cy="162" rx="19" ry="11.5" fill="#22C55E" stroke="#15803D" stroke-width="2.5"/>
+                  <path d="M84,151 Q90,143 96,152" fill="#86EFAC" stroke="#15803D" stroke-width="2"/>
+                  <circle cx="100" cy="160" r="3.5" fill="#FFFFFF"/>
+                  <circle cx="101" cy="160" r="2" fill="#0F172A"/>
+                  <path d="M104,165 Q107,167 109,164" fill="none" stroke="#14532D" stroke-width="2" stroke-linecap="round"/>
+                </g>
+              </g>
+              <path d="M46,66 L46,192 L194,192 L194,64" fill="none" stroke="#DC2626" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`;
       }
       return '';
     }
@@ -1993,7 +2225,7 @@
       if (Array.isArray(s.activeIds)) {
         const validIds = getAllPhoneticData().map(d => d.id);
         const filtered = s.activeIds.filter(id => validIds.includes(id));
-        if (filtered.length >= 2) gameState.activeIds = filtered;
+        if (filtered.length >= 1) gameState.activeIds = filtered;
       }
       updateStarBars();
       updateStatusBadges();
@@ -2513,11 +2745,11 @@
       startNextQuestion();
     }
 
-    function getActivePool() {
-      const all = getAllPhoneticData();
-      const pool = all.filter(d => gameState.activeIds.includes(d.id));
-      return pool.length >= 2 ? pool : all.slice(0, 2);
-    }
+function getActivePool() {
+  const all = getAllPhoneticData();
+  const pool = all.filter(d => gameState.activeIds.includes(d.id));
+  return pool.length >= 1 ? pool : all.slice(0, 1);
+}
 
     function buildShuffledQueue(pool, avoidFirstId) {
       const arr = [...pool];
@@ -2533,34 +2765,46 @@
       return arr;
     }
 
-    function pickQuestionData() {
-      const pool = getActivePool();
-      const validIds = new Set(pool.map(d => d.id));
-      gameState.questionQueue = (gameState.questionQueue || []).filter(item => validIds.has(item.id));
-      if (gameState.questionQueue.length === 0) {
-        gameState.questionQueue = buildShuffledQueue(pool, gameState.lastTargetId);
-      }
-      const target = gameState.questionQueue.shift();
-      gameState.lastTargetId = target.id;
+function pickQuestionData() {
+  const all = getAllPhoneticData();
+  const pool = getActivePool();
+  const validIds = new Set(pool.map(d => d.id));
+  gameState.questionQueue = (gameState.questionQueue || []).filter(item => validIds.has(item.id));
+  if (gameState.questionQueue.length === 0) {
+    gameState.questionQueue = buildShuffledQueue(pool, gameState.lastTargetId);
+  }
+  const target = gameState.questionQueue.shift();
+  gameState.lastTargetId = target.id;
 
-      // 依後台設定決定二選一或三選一（若勾選注音少於 3 個，自動安全降級為二選一）
-      const desiredCount = Math.min(gameState.optionCount || 2, pool.length);
-      const others = pool.filter(d => d.id !== target.id);
-      for (let i = others.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [others[i], others[j]] = [others[j], others[i]];
-      }
-      const options = [target, ...others.slice(0, desiredCount - 1)];
-      for (let i = options.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [options[i], options[j]] = [options[j], options[i]];
-      }
-
-      gameState.currentTarget = target;
-      gameState.currentOptions = options;
-      gameState.questionHadWrongAttempt = false;
-      gameState.eggHatched = false;
+  // 依後台設定決定二選一或三選一；若勾選張數較少（例如單卡練習），自動從其餘題庫補齊干擾選項
+  const desiredCount = Math.min(gameState.optionCount || 2, all.length);
+  const poolOthers = pool.filter(d => d.id !== target.id);
+  for (let i = poolOthers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [poolOthers[i], poolOthers[j]] = [poolOthers[j], poolOthers[i]];
+  }
+  let distractors = poolOthers.slice(0, desiredCount - 1);
+  if (distractors.length < desiredCount - 1) {
+    const usedIds = new Set([target.id, ...distractors.map(d => d.id)]);
+    const extraOthers = all.filter(d => !usedIds.has(d.id));
+    for (let i = extraOthers.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [extraOthers[i], extraOthers[j]] = [extraOthers[j], extraOthers[i]];
     }
+    distractors = distractors.concat(extraOthers.slice(0, desiredCount - 1 - distractors.length));
+  }
+
+  const options = [target, ...distractors];
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+
+  gameState.currentTarget = target;
+  gameState.currentOptions = options;
+  gameState.questionHadWrongAttempt = false;
+  gameState.eggHatched = false;
+}
 
     function startNextQuestion() {
       clearAllLocks();
@@ -2741,7 +2985,7 @@
       const buttonsHtml = options.map((opt, idx) => `
         <button id="opt-btn-${idx}" type="button" onclick="handleMonsterChoice(${idx}, this)"
                 class="game-interactive candy-btn w-[36%] sm:w-[32%] h-36 sm:h-48 rounded-[2.5rem] border-4 border-b-[10px] bg-gradient-to-b ${btnStyles[idx % btnStyles.length]} shadow-xl flex items-center justify-center">
-          <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl drop-shadow-sm">${opt.symbol}</span>
+          <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl drop-shadow-sm">${renderPureZhuyinHTML(opt.symbol)}</span>
         </button>
       `).join('');
 
@@ -3077,7 +3321,7 @@
       const bubblesHtml = options.map((opt, idx) => `
         <button id="bubble-btn-${idx}" type="button" onclick="handleBubbleChoice(${idx}, this)"
                 class="game-interactive candy-btn soap-bubble ${bubbleAnims[idx % bubbleAnims.length]} w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full border-4 border-white flex items-center justify-center">
-          <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl ${bubbleColors[idx % bubbleColors.length]} drop-shadow-sm">${opt.symbol}</span>
+          <span class="zhuyin-font text-7xl sm:text-8xl md:text-9xl ${bubbleColors[idx % bubbleColors.length]} drop-shadow-sm">${renderPureZhuyinHTML(opt.symbol)}</span>
         </button>
       `).join('');
 
@@ -3178,15 +3422,20 @@
       } catch (e) {}
     }
 
-    function updateStatusBadges() {
-      const modeBadge = document.getElementById('mode-status-badge');
-      if (modeBadge) {
-        const animTxt = gameState.enableAnimation ? '動畫ON' : '原圖檔';
-        const optTxt = `${gameState.optionCount}選1`;
-        const cdTxt = gameState.cooldownMs > 0 ? `${(gameState.cooldownMs / 1000).toFixed(1)}秒` : '關閉';
-        modeBadge.textContent = `${animTxt} ｜ ${optTxt} ｜ 防連點：${cdTxt}`;
-      }
+function updateStatusBadges() {
+  const modeBadge = document.getElementById('mode-status-badge');
+  if (modeBadge) {
+    const animTxt = gameState.enableAnimation ? '動畫ON' : '原圖檔';
+    const optTxt = `${gameState.optionCount}選1`;
+    const cdTxt = gameState.cooldownMs > 0 ? `${(gameState.cooldownMs / 1000).toFixed(1)}秒` : '關閉';
+    let singleTxt = '';
+    if (gameState.activeIds.length === 1) {
+      const item = getAllPhoneticData().find(d => d.id === gameState.activeIds[0]);
+      if (item) singleTxt = `📌 單練：${item.symbol} ｜ `;
     }
+    modeBadge.textContent = `${singleTxt}${animTxt} ｜ ${optTxt} ｜ 防連點：${cdTxt}`;
+  }
+}
 
     function openTeacherModal() {
       clearAllLocks();
@@ -3595,62 +3844,88 @@
       renderSymbolChecklist();
     }
 
-    function renderSymbolChecklist() {
-      const container = document.getElementById('symbol-checklist');
-      const countLabel = document.getElementById('checklist-count-label');
-      const warn = document.getElementById('checklist-warning');
-      if (!container) return;
+   function renderSymbolChecklist() {
+  const container = document.getElementById('symbol-checklist');
+  const countLabel = document.getElementById('checklist-count-label');
+  const warn = document.getElementById('checklist-warning');
+  if (!container) return;
 
-      const all = getAllPhoneticData();
-      if (countLabel) {
-        countLabel.textContent = `📚 今日練習注音（已選 ${gameState.activeIds.length} / ${all.length} 個，至少勾選 2 個）：`;
-      }
-      if (warn) warn.classList.add('hidden');
-
-      container.innerHTML = all.map(item => {
-        const checked = gameState.activeIds.includes(item.id);
-        const hasRec = Boolean(gameState.recordedAudioMap[item.id]);
-        const isRecNow = (recordingItemId === item.id);
-        return `
-          <div onclick="toggleSymbolActive('${item.id}')"
-               class="relative p-2.5 rounded-2xl border-2 cursor-pointer transition-all flex flex-col items-center justify-between gap-1.5 ${checked ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-60'}">
-            ${item.isCustom ? `<button type="button" onclick="deleteCustomSymbol('${item.id}', event)" class="absolute top-1 right-1 text-xs px-1.5 py-0.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200" title="刪除此自訂注音">🗑️</button>` : ''}
-            <div class="flex items-center gap-1.5">
-              <span class="zhuyin-font text-2xl text-rose-600">${item.symbol}</span>
-              <span class="text-xs font-black text-slate-700">${item.word}</span>
-            </div>
-            <div class="flex items-center gap-1 w-full justify-center">
-              <button type="button" onclick="previewItemAudio('${item.id}', event)"
-                      class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-black text-slate-700 hover:bg-sky-50" title="試聽語音">▶️</button>
-              <button type="button" onclick="toggleRecordAudio('${item.id}', event)"
-                      class="px-2 py-0.5 rounded-lg text-[11px] font-black border ${isRecNow ? 'bg-rose-500 text-white border-rose-600 animate-pulse' : (hasRec ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-white text-slate-600 border-slate-200')}"
-                      title="錄製老師專屬發音">
-                ${isRecNow ? '⏹️ 停' : (hasRec ? '🎙️ 已錄' : '🎙️ 錄音')}
-              </button>
-              ${hasRec ? `<button type="button" onclick="deleteRecordedAudio('${item.id}', event)" class="px-1.5 py-0.5 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-black" title="刪除錄音">✕</button>` : ''}
-            </div>
-          </div>`;
-      }).join('');
+  const all = getAllPhoneticData();
+  if (countLabel) {
+    countLabel.textContent = `📚 今日練習注音（已選 ${gameState.activeIds.length} / ${all.length} 個，支援單卡重複練習）：`;
+  }
+  if (warn) {
+    if (gameState.activeIds.length === 1) {
+      const single = all.find(d => d.id === gameState.activeIds[0]);
+      warn.className = 'text-emerald-700 text-xs font-black mt-2';
+      warn.textContent = `📌 單卡重複練習中（只出「${single ? single.symbol + ' ' + single.word : ''}」）：魔法蛋會重複孵出這張；小怪獸與泡泡會自動搭配其他注音當干擾選項！`;
+      warn.classList.remove('hidden');
+    } else {
+      warn.className = 'text-rose-600 text-xs font-black mt-2 hidden';
     }
+  }
 
-    function toggleSymbolActive(id) {
-      const warn = document.getElementById('checklist-warning');
-      if (gameState.activeIds.includes(id)) {
-        if (gameState.activeIds.length <= 2) {
-          if (warn) {
-            warn.textContent = '⚠️ 請至少勾選 2 個注音符號才能進行配對遊戲喔！';
-            warn.classList.remove('hidden');
-          }
-          playSFX('boing');
-          return;
-        }
-        gameState.activeIds = gameState.activeIds.filter(x => x !== id);
-      } else {
-        gameState.activeIds.push(id);
+  container.innerHTML = all.map(item => {
+    const checked = gameState.activeIds.includes(item.id);
+    const isSingleSelected = checked && gameState.activeIds.length === 1;
+    const hasRec = Boolean(gameState.recordedAudioMap[item.id]);
+    const isRecNow = (recordingItemId === item.id);
+    const symHtml = (typeof renderPureZhuyinHTML === 'function') ? renderPureZhuyinHTML(item.symbol) : item.symbol;
+    return `
+      <div onclick="toggleSymbolActive('${item.id}')"
+           class="relative p-2.5 rounded-2xl border-2 cursor-pointer transition-all flex flex-col items-center justify-between gap-1.5 ${checked ? 'bg-amber-50 border-amber-400 shadow-sm' : 'bg-slate-50 border-slate-200 opacity-60'}">
+        ${item.isCustom ? `<button type="button" onclick="deleteCustomSymbol('${item.id}', event)" class="absolute top-1 right-1 text-xs px-1.5 py-0.5 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200" title="刪除此自訂注音">🗑️</button>` : ''}
+        <div class="flex items-center gap-1.5">
+          <span class="zhuyin-font text-2xl text-rose-600">${symHtml}</span>
+          <span class="text-xs font-black text-slate-700">${item.word}</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1 w-full justify-center">
+          <button type="button" onclick="selectSingleSymbol('${item.id}', event)"
+                  class="px-2 py-0.5 rounded-lg text-[11px] font-black border ${isSingleSelected ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'}"
+                  title="只勾選這張卡重複練習">
+            ${isSingleSelected ? '📌 單練中' : '📌 單練'}
+          </button>
+          <button type="button" onclick="previewItemAudio('${item.id}', event)"
+                  class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-xs font-black text-slate-700 hover:bg-sky-50" title="試聽語音">▶️</button>
+          <button type="button" onclick="toggleRecordAudio('${item.id}', event)"
+                  class="px-2 py-0.5 rounded-lg text-[11px] font-black border ${isRecNow ? 'bg-rose-500 text-white border-rose-600 animate-pulse' : (hasRec ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-white text-slate-600 border-slate-200')}"
+                  title="錄製老師專屬發音">
+            ${isRecNow ? '⏹️ 停' : (hasRec ? '🎙️ 已錄' : '🎙️ 錄音')}
+          </button>
+          ${hasRec ? `<button type="button" onclick="deleteRecordedAudio('${item.id}', event)" class="px-1.5 py-0.5 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-black" title="刪除錄音">✕</button>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function selectSingleSymbol(id, event) {
+  if (event) event.stopPropagation();
+  gameState.activeIds = [id];
+  playSFX('pop');
+  saveSettings();
+  renderSymbolChecklist();
+}
+
+function toggleSymbolActive(id) {
+  const warn = document.getElementById('checklist-warning');
+  if (gameState.activeIds.includes(id)) {
+    if (gameState.activeIds.length <= 1) {
+      if (warn) {
+        warn.className = 'text-rose-600 text-xs font-black mt-2';
+        warn.textContent = '⚠️ 請至少保留 1 個注音符號才能進行遊戲喔！';
+        warn.classList.remove('hidden');
       }
-      saveSettings();
-      renderSymbolChecklist();
+      playSFX('boing');
+      return;
     }
+    gameState.activeIds = gameState.activeIds.filter(x => x !== id);
+  } else {
+    gameState.activeIds.push(id);
+  }
+  saveSettings();
+  renderSymbolChecklist();
+}
+
 
     function selectPresetSymbols(preset) {
       const allIds = getAllPhoneticData().map(d => d.id);
