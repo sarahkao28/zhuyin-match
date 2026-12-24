@@ -896,6 +896,12 @@
 
           <!-- Google 試算表串接設定（GitHub Pages 跨裝置回傳用） -->
           <div class="bg-white/90 p-3 rounded-2xl border border-emerald-200 space-y-2">
+             <div class="flex items-center gap-2 pb-1 border-b border-emerald-100">
+              <label for="student-name-input" class="text-xs font-black text-emerald-900 shrink-0">👦 學生姓名：</label>
+              <input id="student-name-input" type="text" maxlength="16" placeholder="輸入姓名（會自動記住並寫入試算表）"
+                     oninput="saveStudentName(this.value)"
+                     class="flex-1 px-3 py-1.5 rounded-xl border-2 border-emerald-200 bg-white text-xs font-bold text-slate-700 focus:outline-none focus:border-emerald-400" />
+            </div>
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-black text-emerald-900">🔗 Google 試算表串接設定 (Apps Script /exec 網址)</span>
               <span id="sheet-badge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">尚未設定</span>
@@ -2146,6 +2152,8 @@ function renderPureZhuyinHTML(symbol) {
       stars: 0,
       firstTryCorrect: 0,          // 本回合「第一次就答對」題數（不含錯誤後更正）
       questionHadWrongAttempt: false, // 當前題目是否曾經點錯
+      currentFirstChoice: null,       // 記錄本題學生第一次點選的注音
+      studentName: '',                // 學生姓名（寫入試算表用）
       roundDetails: [],            // 本回合逐題紀錄 [{ symbol, word, ok }]
       practiceRecords: [],         // 雲端同步或本機暫存的歷史練習紀錄
       recordedAudioMap: {},        // 老師錄製的專屬發音 { bo: 'data:audio/...', eh: '...' }
@@ -2422,13 +2430,18 @@ function renderPureZhuyinHTML(symbol) {
           syncStatusEl.textContent = '☁️ 正在傳送練習紀錄給老師...';
           syncStatusEl.classList.remove('hidden');
         }
+         const practiceScope = getActivePool().map(d => d.symbol).join('、');
+        const modeWithOpt = isQuizMode ? `${record.modeName} (${gameState.optionCount}選1)` : record.modeName;
         uploadToGoogleSheet({
           time: now.toLocaleString('zh-TW', { hour12: false }),
-          mode: record.modeName,
+          studentName: gameState.studentName || '未指定',
+          mode: modeWithOpt,
+          practiceScope: practiceScope,
           firstTryCorrect: record.firstTryCorrect,
-          total: record.totalQuestions,
+          totalQuestions: record.totalQuestions,
           accuracy: `${record.accuracy}%`,
-          missed: record.missedSymbols.length > 0 ? record.missedSymbols.join('、') : '無'
+          weakItems: record.missedSymbols.length > 0 ? record.missedSymbols.join('、') : '無',
+          details: gameState.roundDetails
         }).then((ok) => {
           if (syncStatusEl) {
             syncStatusEl.textContent = ok
@@ -2449,6 +2462,18 @@ function renderPureZhuyinHTML(symbol) {
      * Google 試算表 (Apps Script) 自動上傳與本機紀錄存取模組
      * ============================================================================
      */
+     const LOCAL_STUDENT_NAME_KEY = "zhuyin_student_name_v1";
+    function saveStudentName(val) {
+      gameState.studentName = (val || '').trim();
+      try { localStorage.setItem(LOCAL_STUDENT_NAME_KEY, gameState.studentName); } catch (e) {}
+    }
+    function loadStudentName() {
+      try {
+        gameState.studentName = (localStorage.getItem(LOCAL_STUDENT_NAME_KEY) || '').trim();
+        const el = document.getElementById('student-name-input');
+        if (el) el.value = gameState.studentName;
+      } catch (e) {}
+    }
     function getActiveSheetUrl() {
       try {
         const saved = (localStorage.getItem(LOCAL_SHEET_URL_KEY) || '').trim();
@@ -2542,11 +2567,23 @@ function renderPureZhuyinHTML(symbol) {
       showSheetStatusMsg('⏳ 正在傳送測試資料到 Google 試算表...', false);
       const ok = await uploadToGoogleSheet({
         time: new Date().toLocaleString('zh-TW', { hour12: false }),
-        mode: '測試連線',
-        firstTryCorrect: 5,
-        total: 5,
+        studentName: gameState.studentName || '測試學生',
+        mode: '測試連線 (2選1)',
+        practiceScope: 'ㄅ、ㄇ',
+        firstTryCorrect: 1,
+        totalQuestions: 1,
         accuracy: '100%',
-        missed: '無'
+        weakItems: '無',
+        details: [
+          {
+            questionNo: 1,
+            targetCategory: 'ㄅ',
+            targetContent: 'ㄅ，包子ㄅ',
+            options: ['ㄅ', 'ㄇ'],
+            firstChoice: 'ㄅ',
+            isCorrect: true
+          }
+        ]
       });
       if (ok) {
         showSheetStatusMsg('✅ 已送出測試紀錄！請打開您的 Google 試算表查看是否新增了一列「測試連線」。', false);
@@ -2594,16 +2631,22 @@ function renderPureZhuyinHTML(symbol) {
       gameState.isTransitioning = true;
       gameState.stars += 1;
 
-      const isQuizMode = (gameState.screen === 'monster' || gameState.screen === 'bubble');
-      if (isQuizMode) {
-        const wasFirstTry = !gameState.questionHadWrongAttempt;
-        if (wasFirstTry) gameState.firstTryCorrect += 1;
-        gameState.roundDetails.push({
-          symbol: item.symbol,
-          word: item.word,
-          ok: wasFirstTry
-        });
-      }
+     const isQuizMode = (gameState.screen === 'monster' || gameState.screen === 'bubble');
+      const wasFirstTry = isQuizMode ? !gameState.questionHadWrongAttempt : true;
+      if (isQuizMode && wasFirstTry) gameState.firstTryCorrect += 1;
+
+      // 寫入「逐題明細」所需的所有欄位（對應 Apps Script 逐題明細分頁）
+      gameState.roundDetails.push({
+        questionNo: gameState.stars,
+        targetCategory: item.symbol,
+        targetContent: getItemLabel(item),
+        options: isQuizMode ? (gameState.currentOptions || []).map(o => o.symbol) : [item.symbol],
+        firstChoice: isQuizMode ? (gameState.currentFirstChoice || item.symbol) : '孵蛋完成',
+        isCorrect: wasFirstTry,
+        symbol: item.symbol,
+        word: item.word,
+        ok: wasFirstTry
+      });
 
       updateStarBars();
       updateAccuracyBadge();
@@ -2687,6 +2730,7 @@ function renderPureZhuyinHTML(symbol) {
       gameState.stars = 0;
       gameState.firstTryCorrect = 0;
       gameState.questionHadWrongAttempt = false;
+      gameState.currentFirstChoice = null;
       gameState.roundDetails = [];
       gameState.lastTargetId = null;
       gameState.questionQueue = [];
@@ -3017,6 +3061,7 @@ function pickQuestionData() {
       const chosen = gameState.currentOptions[optIndex];
       const target = gameState.currentTarget;
       if (!chosen || !target) return;
+      if (gameState.currentFirstChoice === null) gameState.currentFirstChoice = chosen.symbol;
 
       triggerGlobalCooldown();
 
@@ -3357,6 +3402,7 @@ function pickQuestionData() {
       const chosen = gameState.currentOptions[optIndex];
       const target = gameState.currentTarget;
       if (!chosen || !target) return;
+      if (gameState.currentFirstChoice === null) gameState.currentFirstChoice = chosen.symbol;
 
       triggerGlobalCooldown();
       const rect = btnEl.getBoundingClientRect();
@@ -4039,6 +4085,7 @@ function toggleSymbolActive(id) {
       document.addEventListener('pointerdown', unlockAudio);
 
       loadSettings();
+      loadStudentName();
       loadLocalPracticeRecords();
       bindTeacherModalControls();
       initTeacherGearLongPress();
